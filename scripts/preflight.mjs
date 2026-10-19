@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const badTokens = ['example.com', 'localhost', 'chrome-extension://'];
 const textExt = new Set(['.html', '.xml', '.js', '.mjs', '.css', '.json', '.txt', '.svg']);
-const configuredSite = process.env.SITE_URL?.trim();
+import { siteUrl as configuredSite } from '../site.config.mjs';
 
 function walk(dir) {
   if (!existsSync(dir)) return [];

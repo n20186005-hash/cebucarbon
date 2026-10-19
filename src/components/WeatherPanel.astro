@@ -295,12 +295,12 @@ const observed = snapshot?.observedAt
       const advice = buildAdvice(input);
       const active = new Set([...advice.outfit, ...advice.plan, ...advice.gear, ...advice.risk]);
 
-      root.querySelectorAll('[data-advice]').forEach((item) => {
+      root.querySelectorAll<HTMLElement>('[data-advice]').forEach((item) => {
         const id = item.getAttribute('data-advice') || '';
         item.hidden = !active.has(id);
       });
 
-      const box = root.querySelector('[data-wx="risk-box"]');
+      const box = root.querySelector<HTMLElement>('[data-wx="risk-box"]');
       if (box) box.hidden = advice.risk.length === 0;
 
       set('uv-word', words[advice.uvWord]);

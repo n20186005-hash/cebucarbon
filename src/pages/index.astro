@@ -9,6 +9,7 @@ import TransportGuide from '../components/TransportGuide.astro';
 import VisitorServices from '../components/VisitorServices.astro';
 import WeatherPanel from '../components/WeatherPanel.astro';
 import { getContent } from '../data/content';
+import { mapsSnapshot } from '../data/maps';
 
 const siteOrigin = Astro.site ?? new URL('https://cebucarbon.com');
 const siteUrl = siteOrigin.origin;
@@ -20,8 +21,8 @@ const mapsShareUrl = 'https://maps.app.goo.gl/F5UNUWTsDvdTbNph7';
 const govTourismUrl = 'https://www.cebucity.gov.ph/';
 const nationalTourismUrl = 'https://www.tourism.gov.ph/';
 
-const rating = { value: '4.2', count: 7580, countLabel: '7,580', best: 5 };
-const ratingSyncedAt = '2026 年 9 月';
+const rating = { value: mapsSnapshot.rating, count: mapsSnapshot.reviewCount, countLabel: mapsSnapshot.reviewCount.toLocaleString('en-US'), best: 5 };
+const ratingSyncedAt = mapsSnapshot.checkedOn;
 const starWidth = `${(Number(rating.value) / rating.best) * 100}%`;
 
 const pageTitle = 'Carbon Market Cebu: Location, Flower Market & Visitor Guide';
@@ -97,7 +98,7 @@ const attractionSchema = {
     `${siteUrl}/images/carbon-market-produce-night.jpg`,
   ],
   hasMap: mapsShareUrl,
-  sameAs: [mapsShareUrl, govTourismUrl],
+  sameAs: [mapsShareUrl],
   address: {
     '@type': 'PostalAddress',
     streetAddress: '59 M. C. Briones St',
@@ -173,7 +174,6 @@ const faqSchema = {
     <meta name="ICBM" content="10.2914389, 123.899131" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="ceb" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/`} />
     <link rel="alternate" hreflang="fil" href={`${siteUrl}/fil/`} />
     <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
     <meta property="og:type" content="website" />
@@ -181,7 +181,6 @@ const faqSchema = {
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:locale" content="ceb_PH" />
-    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="fil_PH" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
@@ -223,11 +222,11 @@ const faqSchema = {
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[var(--market-orange)] focus:px-4 focus:py-3 focus:font-bold">Laktawi ngadto sa sulod</a>
 
     <header class="sticky top-0 z-50 border-b-2 border-[var(--ink)] bg-[color:rgba(243,234,213,.94)] backdrop-blur-md">
-      <div class="shell flex min-h-18 items-center justify-between gap-6 py-3">
+      <div class="shell flex flex-wrap min-h-18 items-center justify-between gap-3 py-3">
         <a href="#top" aria-label="Pamilihang Carbon — balik sa ibabaw" class="shrink-0">
           <img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto sm:h-13" />
         </a>
-        <nav aria-label="Pangunang nabigasyon" class="hidden items-center gap-4 text-[12px] font-extrabold uppercase tracking-[.12em] lg:flex">
+        <nav aria-label="Pangunang nabigasyon" class="hidden min-w-0 flex-wrap items-center gap-4 text-[12px] font-extrabold uppercase tracking-[.12em] xl:flex">
           <a class="nav-link" href="#about">Mahitungod</a>
           <a class="nav-link" href="#weather">Panahon</a>
           <a class="nav-link" href="#getting-here">Transportasyon</a>
@@ -246,6 +245,9 @@ const faqSchema = {
           <a href="#mapa" class="border-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 text-xs font-black uppercase tracking-[.14em] text-[var(--paper)] shadow-[4px_4px_0_var(--market-orange)] transition hover:-translate-y-0.5">Mapa</a>
         </div>
       </div>
+      <nav aria-label="Market shortcuts" class="shell flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--ink)] py-3 text-sm font-bold">
+        <a href="#flower-market">Flower market</a><a href="#zones">Market directory</a><a href="#plan">Hours &amp; visit tips</a><a href="#mapa">Map</a>
+      </nav>
     </header>
 
     <main id="main">
@@ -612,10 +614,10 @@ const faqSchema = {
                 </div>
               </div>
               <p class="mt-6 text-sm leading-6 text-[var(--muted)]">
-                评分与评价数同步自谷歌地图（Google Maps）用户评价 · {ratingSyncedAt} ·
+                Google Maps rating snapshot · {ratingSyncedAt} ·
                 <a class="font-bold underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">点击查看谷歌地图全部评价↗</a>
               </p>
-              <p class="mt-3 text-xs leading-5 text-[var(--muted)]">同步自 Google 地图用户评价，同步时间 {ratingSyncedAt}；版权归原作者与 Google 地图所有</p>
+              <p class="mt-3 text-xs leading-5 text-[var(--muted)]">Google Maps · <time datetime={ratingSyncedAt}>{ratingSyncedAt}</time> · Naitala sa maong petsa; mahimong mausab.</p>
               <a class="mt-6 inline-flex items-center gap-3 border-2 border-[var(--ink)] bg-[var(--market-orange)] px-5 py-3.5 text-sm font-black uppercase tracking-[.12em] shadow-[5px_5px_0_var(--ink)] transition hover:-translate-y-1" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">
                 在谷歌地图查看全部评价 <span aria-hidden="true">↗</span>
               </a>
@@ -691,9 +693,9 @@ const faqSchema = {
 
           <div class="mt-10 grid gap-px border-2 border-[var(--ink)] bg-[var(--ink)] md:grid-cols-2">
             <article class="bg-[var(--paper)] p-6">
-              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">评价 · 同步时间 {ratingSyncedAt}</p>
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Google Maps · {ratingSyncedAt}</p>
               <h3 class="mt-3 text-lg font-black">Google Maps user reviews</h3>
-              <p class="mt-3 leading-7 text-[var(--muted)]">同步自 Google 地图用户评价，同步时间 {ratingSyncedAt}；版权归原作者与 Google 地图所有</p>
+              <p class="mt-3 leading-7 text-[var(--muted)]">Google Maps · <time datetime={ratingSyncedAt}>{ratingSyncedAt}</time> · Naitala sa maong petsa; mahimong mausab.</p>
               <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">在谷歌地图查看全部评价 <span aria-hidden="true">↗</span></a>
             </article>
 
@@ -736,7 +738,7 @@ const faqSchema = {
           <img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto" />
           <p class="mt-5 max-w-xl text-sm leading-6 text-[var(--muted)]">Kini nga website usa ka independent, dili opisyal nga visitor guide ug walay opisyal nga koneksyon sa Cebu City Government, Carbon Market management, o mga negosyo nga gihisgutan.</p>
           <p class="mt-3 text-xs leading-5 text-[var(--muted)]">Mga hulagway: Megawide Construction Corporation, Chill and Travel, Suroy.ph, ug PH Radio Travel Book. Gitipigan lokal sa site build; tan-awa ang README para sa source credits.</p>
-          <p class="mt-3 text-xs leading-5 text-[var(--muted)]">同步自 Google 地图用户评价，同步时间 {ratingSyncedAt}；版权归原作者与 Google 地图所有</p>
+          <p class="mt-3 text-xs leading-5 text-[var(--muted)]">Google Maps · <time datetime={ratingSyncedAt}>{ratingSyncedAt}</time> · Naitala sa maong petsa; mahimong mausab.</p>
         </div>
         <div class="text-left md:text-right">
           <a href="#top" class="inline-flex border-2 border-[var(--ink)] px-4 py-3 text-xs font-black uppercase tracking-[.15em] transition hover:bg-[var(--market-orange)]">Balik sa ibabaw ↑</a>

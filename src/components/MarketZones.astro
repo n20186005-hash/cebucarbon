@@ -22,8 +22,8 @@ const t = getContent(lang).zones;
 
     <div class="mt-10 grid gap-px border-2 border-[var(--ink)] bg-[var(--ink)] lg:grid-cols-2">
       {
-        t.items.map((item) => (
-          <article class="bg-[var(--paper)] p-6">
+        t.items.map((item, index) => (
+          <article id={index === 0 ? "flower-market" : `market-zone-${index + 1}`} class="scroll-mt-40 bg-[var(--paper)] p-6">
             <div class="flex items-start gap-4">
               <span class="display text-3xl leading-none text-[var(--market-orange)]" aria-hidden="true">{item.icon}</span>
               <h3 class="text-lg font-black uppercase leading-tight">{item.name}</h3>
