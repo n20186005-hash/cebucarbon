@@ -7,7 +7,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getContent(lang).science;
-const noteLabel = lang === 'fil' ? 'Paano ito gumagana' : 'Giunsa kini paglihok';
+const noteLabel = lang === 'fil' ? 'Paano ito gumagana' : lang === 'en' ? 'How this works' : 'Giunsa kini paglihok';
 ---
 
 <section id="science" class="section-pad border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]">

@@ -7,7 +7,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getContent(lang).stories;
-const legendLabel = lang === 'fil' ? 'Kasaysayan at alamat' : 'Kasaysayan ug sugilanon';
+const legendLabel = lang === 'fil' ? 'Kasaysayan at alamat' : lang === 'en' ? 'History and legend' : 'Kasaysayan ug sugilanon';
 ---
 
 <section id="stories" class="section-pad border-b-2 border-[var(--ink)]">

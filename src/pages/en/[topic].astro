@@ -1,0 +1,18 @@
+---
+import TopicPage from '../../components/TopicPage.astro';
+import { TOPICS } from '../../data/topics';
+
+const siteOrigin = Astro.site ?? new URL('https://cebucarbon.com');
+const siteUrl = siteOrigin.origin;
+
+export function getStaticPaths() {
+  return TOPICS.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+---
+
+<TopicPage topic={topic} siteUrl={siteUrl} />

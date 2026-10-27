@@ -1,0 +1,264 @@
+---
+import '../styles/global.css';
+import { mapsSnapshot } from '../data/maps';
+import { relatedTopics, type Topic } from '../data/topics';
+
+export interface Props {
+  topic: Topic;
+  siteUrl: string;
+}
+
+const { topic, siteUrl } = Astro.props as Props;
+const canonical = `${siteUrl}/en/${topic.slug}/`;
+const mapsShareUrl = 'https://maps.app.goo.gl/F5UNUWTsDvdTbNph7';
+const govTourismUrl = 'https://www.cebucity.gov.ph/';
+const nationalTourismUrl = 'https://www.tourism.gov.ph/';
+const ratingSyncedAt = mapsSnapshot.checkedOn;
+
+const related = relatedTopics(topic.slug);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Carbon Market Cebu', item: `${siteUrl}/en/` },
+    { '@type': 'ListItem', position: 2, name: topic.title, item: canonical },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: topic.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: topic.metaTitle,
+  description: topic.metaDescription,
+  url: canonical,
+  isPartOf: { '@type': 'WebSite', name: 'Pamilihang Carbon', url: `${siteUrl}/en/` },
+  about: { '@type': 'TouristAttraction', name: 'Carbon Market', '@id': `${siteUrl}/#attraction` },
+  breadcrumb: breadcrumbSchema,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{topic.metaTitle}</title>
+    <meta name="description" content={topic.metaDescription} />
+    <meta name="theme-color" content="#15271f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="geo.region" content="PH-CEB" />
+    <meta name="geo.placename" content="Cebu City, Cebu, Philippines" />
+    <meta name="ICBM" content="10.2914389, 123.899131" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ceb" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="fil" href={`${siteUrl}/fil/`} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/en/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pamilihang Carbon" />
+    <meta property="og:title" content={topic.metaTitle} />
+    <meta property="og:description" content={topic.metaDescription} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ceb_PH" />
+    <meta property="og:locale:alternate" content="fil_PH" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${siteUrl}/images/carbon-market-hero.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={topic.metaTitle} />
+    <meta name="twitter:description" content={topic.metaDescription} />
+    <meta name="twitter:image" content={`${siteUrl}/images/carbon-market-hero.jpg`} />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pamilihang Carbon" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HXM22WWPKP');
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[var(--market-orange)] focus:px-4 focus:py-3 focus:font-bold">Skip to content</a>
+
+    <header class="sticky top-0 z-50 border-b-2 border-[var(--ink)] bg-[color:rgba(243,234,213,.94)] backdrop-blur-md">
+      <div class="shell flex flex-wrap min-h-18 items-center justify-between gap-3 py-3">
+        <a href="/en/" aria-label="Pamilihang Carbon — back to top" class="shrink-0">
+          <img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto sm:h-13" />
+        </a>
+        <nav aria-label="Main navigation" class="hidden min-w-0 flex-wrap items-center gap-4 text-[12px] font-extrabold uppercase tracking-[.12em] xl:flex">
+          <a class="nav-link" href="/en/#about">About</a>
+          <a class="nav-link" href="/en/#zones">Market</a>
+          <a class="nav-link" href="/en/#food">Food</a>
+          <a class="nav-link" href="/en/#nearby">Nearby</a>
+          <a class="nav-link" href="/en/#faq">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <div role="group" aria-label="Language selector" class="flex items-center border-2 border-[var(--ink)] text-[11px] font-black uppercase tracking-[.14em]">
+            <a href="/" class="px-3 py-2.5 bg-[var(--paper)] text-[var(--ink)] border-r-2 border-[var(--ink)] hover:bg-white/50 transition">Cebuano</a>
+            <a href="/fil/" class="px-3 py-2.5 bg-[var(--paper)] text-[var(--ink)] border-r-2 border-[var(--ink)] hover:bg-white/50 transition">Filipino</a>
+            <a href="/en/" class="px-3 py-2.5 bg-[var(--market-orange)] text-[var(--ink)]" aria-current="true">English</a>
+          </div>
+          <a href="/en/#mapa" class="border-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 text-xs font-black uppercase tracking-[.14em] text-[var(--paper)] shadow-[4px_4px_0_var(--market-orange)] transition hover:-translate-y-0.5">Map</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="market-grid relative overflow-hidden border-b-2 border-[var(--ink)]">
+        <div class="shell grid items-stretch lg:grid-cols-[1.1fr_.9fr]">
+          <div class="relative z-10 flex flex-col justify-center py-14 lg:pr-12 lg:py-20">
+            <p class="kicker">{topic.category}</p>
+            <h1 class="display mt-6 max-w-[18ch] text-[clamp(2.6rem,6vw,5rem)] leading-[.85]">{topic.title}</h1>
+            <p class="mt-6 max-w-2xl border-l-[5px] border-[var(--market-orange)] pl-5 text-lg leading-8 text-[var(--ink-soft)] sm:text-xl">{topic.intro}</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="/en/#zones" class="inline-flex items-center gap-3 border-2 border-[var(--ink)] bg-[var(--market-orange)] px-5 py-3.5 text-sm font-black uppercase tracking-[.12em] shadow-[5px_5px_0_var(--ink)] transition hover:-translate-y-1">Back to the market <span aria-hidden="true">↘</span></a>
+            </div>
+          </div>
+          <div class="relative min-h-[420px] border-t-2 border-[var(--ink)] lg:border-l-2 lg:border-t-0">
+            <img src="/images/carbon-market-hero.jpg" alt="Carbon Market - Main view in Cebu City, Philippines" width="1400" height="934" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[rgba(21,39,31,.72)] via-transparent to-[rgba(21,39,31,.15)]"></div>
+          </div>
+        </div>
+      </section>
+
+      {topic.glance && topic.glance.length > 0 && (
+        <section class="section-pad border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]">
+          <div class="shell">
+            <p class="kicker">At a glance</p>
+            <h2 class="display mt-5 text-3xl leading-[.95] sm:text-4xl">Quick facts</h2>
+            <dl class="mt-8 grid gap-px border-2 border-[var(--ink)] bg-[var(--ink)] sm:grid-cols-2 lg:grid-cols-3">
+              {topic.glance.map((g) => (
+                <div class="bg-[var(--paper)] p-5">
+                  <dt class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">{g.label}</dt>
+                  <dd class="mt-2 font-bold">{g.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      <section class="section-pad border-b-2 border-[var(--ink)]">
+        <div class="shell grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+          <div>
+            <p class="kicker">Guide</p>
+            <h2 class="display mt-5 text-3xl leading-[.95] sm:text-4xl">What you need to know</h2>
+            <p class="mt-4 text-lg font-black uppercase tracking-wide text-[var(--tomato)]">From Carbon Market</p>
+            <p class="mt-4 max-w-md leading-7 text-[var(--muted)]">All timings and prices are indicative and based on typical local practice; confirm on the day of your visit, as the market and downtown change with redevelopment.</p>
+          </div>
+          <div class="space-y-10">
+            {topic.sections.map((section, i) => (
+              <article class:list={["border-2 border-[var(--ink)] p-6", i > 0 && "lg:border-t-2"]}>
+                <span class="display text-3xl text-[var(--market-orange)]">0{i + 1}</span>
+                <h3 class="mt-4 text-2xl font-black">{section.heading}</h3>
+                <p class="mt-3 leading-8 text-[var(--muted)]">{section.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section class="section-pad market-grid border-b-2 border-[var(--ink)]">
+          <div class="shell">
+            <p class="kicker">Keep exploring</p>
+            <h2 class="display mt-5 text-3xl leading-[.95] sm:text-4xl">Related guides</h2>
+            <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((r) => (
+                <a href={`/en/${r.slug}/`} class="group block border-2 border-[var(--ink)] bg-[var(--paper)] p-6 transition hover:bg-[var(--market-orange)]">
+                  <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">{r.category}</p>
+                  <h3 class="mt-3 text-xl font-black group-hover:text-[var(--ink)]">{r.title}</h3>
+                  <p class="mt-2 text-sm leading-6 text-[var(--muted)]">{r.metaDescription}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section id="faq" class="section-pad border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]">
+        <div class="shell grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
+          <div>
+            <p class="kicker">FAQ</p>
+            <h2 class="display mt-5 text-3xl leading-[.95] sm:text-4xl">Frequently asked</h2>
+            <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--tomato)]">Before you go</h3>
+          </div>
+          <div class="border-t-2 border-[var(--ink)]">
+            {topic.faqs.map((item) => (
+              <details class="faq-item group border-b-2 border-[var(--ink)] py-1">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-black marker:hidden">
+                  <span>{item.q}</span>
+                  <span class="faq-plus grid size-8 shrink-0 place-items-center border-2 border-[var(--ink)] bg-[var(--market-orange)] text-2xl leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="max-w-2xl pb-6 pr-10 leading-7 text-[var(--muted)]">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="section-pad border-t-2 border-[var(--ink)] bg-[var(--paper)]">
+        <div class="shell">
+          <p class="kicker">Sources</p>
+          <h2 class="display mt-5 text-3xl leading-[.95] sm:text-4xl">Sources &amp; references</h2>
+          <div class="mt-10 grid gap-px border-2 border-[var(--ink)] bg-[var(--ink)] md:grid-cols-2">
+            <article class="bg-[var(--paper)] p-6">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Google Maps · {ratingSyncedAt}</p>
+              <h3 class="mt-3 text-lg font-black">Google Maps listing of Carbon Market</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">59 M. C. Briones St, Cebu City, 6000 Cebu, Philippines · Plus code 7VRX+HM Cebu City.</p>
+              <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">Open Google Maps <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="bg-[var(--paper)] p-6">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Official source</p>
+              <h3 class="mt-3 text-lg font-black">Cebu City Government</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">For official announcements, traffic advisories and Carbon district redevelopment updates.</p>
+              <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={govTourismUrl} target="_blank" rel="noopener noreferrer">cebucity.gov.ph <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="bg-[var(--paper)] p-6 md:col-span-2">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Official tourism</p>
+              <h3 class="mt-3 text-lg font-black">Philippines Department of Tourism</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">National tourism portal for regional guidance, travel advisories and destination information in Central Visayas.</p>
+              <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={nationalTourismUrl} target="_blank" rel="noopener noreferrer">tourism.gov.ph <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <p class="mt-6 max-w-3xl text-xs leading-5 text-[var(--muted)]">This website is an independent, unofficial visitor guide. Ratings and reviews come from Google Maps and are not claimed as our own; all Google links continue to point to the official listing. Information last reviewed {topic.updated}.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t-2 border-[var(--ink)] bg-[var(--paper-deep)]">
+      <div class="shell grid gap-8 py-10 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto" />
+          <p class="mt-5 max-w-xl text-sm leading-6 text-[var(--muted)]">This website is an independent, unofficial visitor guide and has no official connection with the Cebu City Government, the Carbon Market management, or any businesses mentioned.</p>
+          <p class="mt-3 text-xs leading-5 text-[var(--muted)]">Google Maps · <time datetime={ratingSyncedAt}>{ratingSyncedAt}</time> · Recorded on this date; may change.</p>
+        </div>
+        <div class="text-left md:text-right">
+          <a href="#main" class="inline-flex border-2 border-[var(--ink)] px-4 py-3 text-xs font-black uppercase tracking-[.15em] transition hover:bg-[var(--market-orange)]">Back to top ↑</a>
+          <p class="mt-4 text-xs font-bold uppercase tracking-[.12em] text-[var(--muted)]">Cebu City · Philippines</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

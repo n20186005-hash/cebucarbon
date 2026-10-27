@@ -1,0 +1,753 @@
+---
+import '../../styles/global.css';
+import Itineraries from '../../components/Itineraries.astro';
+import MarketZones from '../../components/MarketZones.astro';
+import ScienceNotes from '../../components/ScienceNotes.astro';
+import SeasonStrategy from '../../components/SeasonStrategy.astro';
+import Stories from '../../components/Stories.astro';
+import TransportGuide from '../../components/TransportGuide.astro';
+import VisitorServices from '../../components/VisitorServices.astro';
+import WeatherPanel from '../../components/WeatherPanel.astro';
+import { getContent } from '../../data/content';
+import { mapsSnapshot } from '../../data/maps';
+
+const siteOrigin = Astro.site ?? new URL('https://cebucarbon.com');
+const siteUrl = siteOrigin.origin;
+const canonical = new URL(Astro.url.pathname, siteOrigin).href;
+const socialImage = new URL('/images/carbon-market-hero.jpg', siteOrigin).href;
+const socialImageAlt = 'Carbon Market - Main view in Cebu City, Philippines';
+
+const mapsShareUrl = 'https://maps.app.goo.gl/F5UNUWTsDvdTbNph7';
+const govTourismUrl = 'https://www.cebucity.gov.ph/';
+const nationalTourismUrl = 'https://www.tourism.gov.ph/';
+
+const rating = { value: mapsSnapshot.rating, count: mapsSnapshot.reviewCount, countLabel: mapsSnapshot.reviewCount.toLocaleString('en-US'), best: 5 };
+const ratingSyncedAt = mapsSnapshot.checkedOn;
+const starWidth = `${(Number(rating.value) / rating.best) * 100}%`;
+
+const pageTitle = 'Carbon Market Cebu: Location, Flower Market & Visitor Guide';
+const pageDescription = 'Independent visitor guide to Carbon Market (Pamilihang Carbon) in Cebu City: where the flower market is, the interim building, the food section, opening hours, parking and how to get there.';
+const ogTitle = 'Carbon Market Cebu (Pamilihang Carbon) — Visitor Guide & Location';
+const ogDescription = 'Independent visitor guide to Carbon Market in Cebu City, Philippines: where the flower market is, the interim building, the food section, plus map, hours and transport.';
+
+const highlights = [
+  { value: 'Free', label: 'entry to the market' },
+  { value: '1–3 hours', label: 'good time to explore' },
+  { value: 'Early morning', label: 'for the freshest arrivals' },
+  { value: 'Downtown', label: 'next to old Cebu' },
+];
+
+const nearby = [
+  { name: 'Magellan’s Cross', note: 'A short walk via Plaza Sugbo; easy to fold into a heritage walk.' },
+  { name: 'Basilica Minore del Santo Niño', note: 'The most famous religious landmark in central Cebu, right next to Magellan’s Cross.' },
+  { name: 'Fort San Pedro', note: 'Continue from Plaza Independencia for a clean loop from the market to the bay.' },
+  { name: 'Casa Gorordo Museum', note: 'For a deeper look at old Cebu life and architecture.' },
+];
+
+const faqs = [
+  {
+    q: 'Where is Carbon Market located?',
+    a: 'Carbon Market (Pamilihang Carbon) is at 59 M. C. Briones St, Cebu City, 6000 Cebu, Philippines. Its Plus Code is 7VRX+HM Cebu City, and it sits in the downtown district near Magellan’s Cross and the Basilica Minore del Santo Niño.'
+  },
+  {
+    q: 'What is the history and significance of Carbon Market?',
+    a: 'Carbon is one of the oldest public markets in Cebu and a long-standing wholesale and retail center of downtown. Its name is commonly explained as coming from a former coal (carbon) depot. It continues to be redeveloped, but it remains the everyday market of Cebuanos.'
+  },
+  {
+    q: 'Is there an entrance fee at Carbon Market?',
+    a: 'No. Entry to the public market is free. You only pay for what you buy, food, transport and other personal costs.'
+  },
+  {
+    q: 'What is the best time to go?',
+    a: 'Early morning is best for the freshest arrivals and cooler walking. If you prefer a lively food-and-city atmosphere, late afternoon is also good. Hours vary by stall.'
+  },
+  {
+    q: 'How many hours should I set aside?',
+    a: 'Usually 1–3 hours is enough for the market, food and photos. Add more time if you include the Basilica, Magellan’s Cross and Fort San Pedro.'
+  },
+  {
+    q: 'How do I get there from the center of Cebu?',
+    a: 'Taxi or a ride app is easiest. On the jeepney, look for a signboard heading to Carbon and ask the driver, because routes shift with traffic and redevelopment.'
+  },
+  {
+    q: 'Is there parking?',
+    a: 'There are parking options inside the redeveloped Carbon area and near Pusô Village. Access and capacity can change, so follow on-site signs and marshals on the day of your visit.'
+  },
+  {
+    q: 'Is it okay to bring children or seniors?',
+    a: 'Yes, but remember it is an active market: some walkways are wet and there is delivery traffic. Closed shoes and a slower pace are more comfortable.'
+  },
+];
+
+const extraFaqs = getContent('en').extraFaqs;
+const allFaqs = [...faqs, ...extraFaqs];
+
+const attractionSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['TouristAttraction', 'LocalBusiness'],
+  '@id': `${siteUrl}/#attraction`,
+  name: 'Carbon Market',
+  alternateName: ['Pamilihang Carbon', 'Cebu City Carbon Market'],
+  description:
+    'Comprehensive visitor guide to Carbon Market (Pamilihang Carbon) in Cebu City, Cebu, Philippines.',
+  url: canonical,
+  image: [
+    `${siteUrl}/images/carbon-market-hero.jpg`,
+    `${siteUrl}/images/carbon-market-aerial.jpg`,
+    `${siteUrl}/images/carbon-market-night.jpg`,
+    `${siteUrl}/images/carbon-market-produce-night.jpg`,
+  ],
+  hasMap: mapsShareUrl,
+  sameAs: [mapsShareUrl],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '59 M. C. Briones St',
+    addressLocality: 'Cebu City',
+    postalCode: '6000',
+    addressRegion: 'Cebu',
+    addressCountry: 'PH',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 10.2914389,
+    longitude: 123.899131,
+  },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '00:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Tuesday', opens: '00:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: '00:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Thursday', opens: '05:00', closes: '18:30' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '00:30', closes: '10:30' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '00:00', closes: '15:30' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '00:00', closes: '19:00' },
+  ],
+  amenityFeature: [
+    { '@type': 'LocationFeatureSpecification', name: 'Public restrooms nearby', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Paid parking nearby', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Food stalls and carinderia on site', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Free admission', value: true },
+  ],
+  isAccessibleForFree: true,
+  priceRange: 'Free entry',
+  containsPlace: getContent('en').zones.items.map((zone) => ({
+    '@type': 'Place',
+    name: zone.name,
+    description: zone.find,
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Pamilihang Carbon', item: `${siteUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Carbon Market Cebu visitor guide', item: canonical },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#15271f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="geo.region" content="PH-CEB" />
+    <meta name="geo.placename" content="Cebu City, Cebu, Philippines" />
+    <meta name="ICBM" content="10.2914389, 123.899131" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ceb" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="fil" href={`${siteUrl}/fil/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/en/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pamilihang Carbon" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ceb_PH" />
+    <meta property="og:locale:alternate" content="fil_PH" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pamilihang Carbon" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script type="application/ld+json" set:html={JSON.stringify(attractionSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <link rel="preload" as="image" href="/images/carbon-market-hero.jpg" fetchpriority="high" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HXM22WWPKP');
+    </script>
+    <script is:inline>
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[var(--market-orange)] focus:px-4 focus:py-3 focus:font-bold">Skip to content</a>
+
+    <header class="sticky top-0 z-50 border-b-2 border-[var(--ink)] bg-[color:rgba(243,234,213,.94)] backdrop-blur-md">
+      <div class="shell flex flex-wrap min-h-18 items-center justify-between gap-3 py-3">
+        <a href="#top" aria-label="Pamilihang Carbon — back to top" class="shrink-0">
+          <img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto sm:h-13" />
+        </a>
+        <nav aria-label="Main navigation" class="hidden min-w-0 flex-wrap items-center gap-4 text-[12px] font-extrabold uppercase tracking-[.12em] xl:flex">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#weather">Weather</a>
+          <a class="nav-link" href="#getting-here">Getting here</a>
+          <a class="nav-link" href="#zones">Market sections</a>
+          <a class="nav-link" href="#food">Food</a>
+          <a class="nav-link" href="#nearby">Nearby</a>
+          <a class="nav-link" href="#itineraries">Routes</a>
+          <a class="nav-link" href="#reviews">Reviews</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <div role="group" aria-label="Language selector" class="flex items-center border-2 border-[var(--ink)] text-[11px] font-black uppercase tracking-[.14em]">
+            <a href="/" class="px-3 py-2.5 bg-[var(--paper)] text-[var(--ink)] border-r-2 border-[var(--ink)] hover:bg-white/50 transition">Cebuano</a>
+            <a href="/fil/" class="px-3 py-2.5 bg-[var(--paper)] text-[var(--ink)] border-r-2 border-[var(--ink)] hover:bg-white/50 transition">Filipino</a>
+            <a href="/en/" class="px-3 py-2.5 bg-[var(--market-orange)] text-[var(--ink)]" aria-current="true">English</a>
+          </div>
+          <a href="#mapa" class="border-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 text-xs font-black uppercase tracking-[.14em] text-[var(--paper)] shadow-[4px_4px_0_var(--market-orange)] transition hover:-translate-y-0.5">Map</a>
+        </div>
+      </div>
+      <nav aria-label="Market shortcuts" class="shell flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--ink)] py-3 text-sm font-bold">
+        <a href="#flower-market">Flower market</a><a href="#zones">Market directory</a><a href="#plan">Hours &amp; visit tips</a><a href="#mapa">Map</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="top" class="market-grid relative overflow-hidden border-b-2 border-[var(--ink)]">
+        <div class="shell grid min-h-[calc(100vh-76px)] items-stretch lg:grid-cols-[.92fr_1.08fr]">
+          <div class="relative z-10 flex flex-col justify-center py-14 lg:pr-12 lg:py-20">
+            <p class="kicker">Cebu City · Sugbo · Philippines</p>
+            <h1 class="display mt-6 max-w-[11ch] text-[clamp(3.4rem,8vw,7.2rem)] leading-[.8]">Carbon Market <span class="block text-[var(--market-orange)]">Cebu City</span></h1>
+            <p class="mt-4 text-sm font-black uppercase tracking-[.16em] text-[var(--muted)]">Pamilihang Carbon · 59 M. C. Briones St, Cebu City, 6000 Cebu, Philippines</p>
+            <div class="mt-7 max-w-xl border-l-[5px] border-[var(--market-orange)] pl-5 text-lg leading-8 text-[var(--ink-soft)] sm:text-xl">
+              This is not a place to just look. It is a <strong>living market</strong> — fresh produce, vendors’ voices, rice and stew, and the everyday life of old Cebu.
+            </div>
+            <div class="mt-9 flex flex-wrap gap-3">
+              <a href="#plan" class="inline-flex items-center gap-3 border-2 border-[var(--ink)] bg-[var(--market-orange)] px-5 py-3.5 text-sm font-black uppercase tracking-[.12em] shadow-[5px_5px_0_var(--ink)] transition hover:-translate-y-1">Plan your visit <span aria-hidden="true">↘</span></a>
+              <a href="#experience" class="inline-flex items-center gap-3 border-2 border-[var(--ink)] bg-[var(--paper)] px-5 py-3.5 text-sm font-black uppercase tracking-[.12em] transition hover:bg-white/50">Get to know the market</a>
+            </div>
+            <p class="mt-8 max-w-lg text-sm leading-6 text-[var(--muted)]">Redevelopment at Carbon is ongoing; some entrances, stall positions and traffic flow may change. Follow on-site signage on the day of your visit.</p>
+          </div>
+
+          <div class="relative min-h-[550px] border-t-2 border-[var(--ink)] lg:border-l-2 lg:border-t-0">
+            <img src="/images/carbon-market-hero.jpg" alt="Carbon Market - Main view in Cebu City, Philippines" width="1400" height="934" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[rgba(21,39,31,.72)] via-transparent to-[rgba(21,39,31,.15)]"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+              <div class="max-w-sm bg-[var(--paper)] p-4 shadow-[5px_5px_0_var(--market-orange)]">
+                <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Heart of downtown</p>
+                <p class="mt-1 font-bold leading-6">Market, food and heritage landmarks within a single walk.</p>
+              </div>
+              <div class="hidden size-20 rotate-6 items-center justify-center border-2 border-[var(--paper)] bg-[var(--ink)] text-center text-[10px] font-black uppercase tracking-[.1em] text-[var(--paper)] sm:flex">Walk<br/>Cebu</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t-2 border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]">
+          <div class="shell grid grid-cols-2 lg:grid-cols-4">
+            {highlights.map((item, index) => (
+              <div class:list={["px-4 py-5 sm:px-6", index > 0 && "border-l border-white/20", index === 2 && "border-l-0 lg:border-l", index >= 2 && "border-t border-white/20 lg:border-t-0"]}>
+                <div class="display text-2xl text-[var(--market-orange)] sm:text-3xl">{item.value}</div>
+                <div class="mt-1 text-xs font-semibold uppercase tracking-[.1em] text-white/68">{item.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-pad border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]">
+        <div class="shell grid gap-10 lg:grid-cols-[.75fr_1.25fr]">
+          <div>
+            <p class="kicker">About Carbon</p>
+            <h2 class="display mt-5 text-5xl leading-[.92] sm:text-6xl">About Carbon Market</h2>
+            <p class="mt-4 text-lg font-black uppercase tracking-[.1em] text-[var(--tomato)]">Pamilihang Carbon · Cebu City</p>
+            <nav aria-label="Breadcrumb" class="mt-6 text-xs font-bold uppercase tracking-[.14em] text-[var(--muted)]">
+              <ol class="flex flex-wrap items-center gap-2">
+                <li>Carbon Market</li><li aria-hidden="true">→</li>
+                <li>Cebu City</li><li aria-hidden="true">→</li>
+                <li>Cebu</li><li aria-hidden="true">→</li>
+                <li>Philippines</li>
+              </ol>
+            </nav>
+          </div>
+          <div>
+            <p class="text-lg leading-8 text-[var(--ink-soft)]">
+              Welcome to <strong>Carbon Market</strong>, widely recognized as the central <strong>Pamilihang Carbon</strong>. Located in the heart of <strong>Cebu City</strong>, <strong>Cebu</strong>, <strong>Philippines</strong>, this destination serves as a primary hub for travelers visiting the region.
+            </p>
+            <p class="mt-5 leading-8 text-[var(--muted)]">
+              In Filipino, “Pamilihang Carbon” and “Carbon Market” refer to the same place: the main public market of downtown Cebu. Here, wholesale produce meets daily local shopping, street food and heritage landmarks — which is why it naturally starts an Old Cebu walking loop.
+            </p>
+            <dl class="mt-8 grid gap-px border-2 border-[var(--ink)] bg-[var(--ink)] sm:grid-cols-2">
+              <div class="bg-[var(--paper)] p-5">
+                <dt class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Official name</dt>
+                <dd class="mt-2 font-bold">Carbon Market · Pamilihang Carbon</dd>
+              </div>
+              <div class="bg-[var(--paper)] p-5">
+                <dt class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Category</dt>
+                <dd class="mt-2 font-bold">Market · Public market</dd>
+              </div>
+              <div class="bg-[var(--paper)] p-5">
+                <dt class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Address</dt>
+                <dd class="mt-2 font-bold">59 M. C. Briones St, Cebu City, 6000 Cebu, Philippines</dd>
+              </div>
+              <div class="bg-[var(--paper)] p-5">
+                <dt class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Plus code</dt>
+                <dd class="mt-2 font-bold">7VRX+HM Cebu City, Cebu, Philippines</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section-pad overflow-hidden">
+        <div class="shell">
+          <div class="grid items-end gap-8 lg:grid-cols-[.8fr_1.2fr]">
+            <div>
+              <p class="kicker">The Carbon experience</p>
+              <h2 class="display mt-5 text-5xl leading-[.92] sm:text-7xl">What to Expect at Carbon Market</h2>
+              <h3 class="mt-4 text-2xl font-black uppercase tracking-wide text-[var(--tomato)]">Market first. Tourist spot second.</h3>
+            </div>
+            <p class="max-w-2xl text-lg leading-8 text-[var(--muted)] lg:justify-self-end">Carbon is one of the best-known public markets in Cebu. Its beauty is in the real movement of the city: fruit and vegetables, fish, meat, dry goods, handicrafts and food — not a curated display, but everyday buying and selling.</p>
+          </div>
+
+          <div class="mt-14 grid auto-rows-[220px] gap-5 md:grid-cols-12 md:auto-rows-[240px]">
+            <figure class="photo-frame relative md:col-span-7 md:row-span-2">
+              <img src="/images/carbon-market-aerial.jpg" alt="Aerial view of the Carbon Market area at night" loading="lazy" width="1024" height="767" />
+              <figcaption class="absolute bottom-3 left-3 bg-[var(--paper)] px-3 py-2 text-xs font-black uppercase tracking-[.12em]">Living downtown</figcaption>
+            </figure>
+            <div class="price-tag flex flex-col justify-between p-6 md:col-span-5">
+              <span class="display text-5xl text-[var(--market-orange)]">01</span>
+              <div>
+                <h3 class="text-xl font-black uppercase tracking-wide">Fresh produce</h3>
+                <p class="mt-2 leading-6 text-[var(--muted)]">In the early morning, the produce, seafood and wholesale rhythm is at its clearest.</p>
+              </div>
+            </div>
+            <figure class="photo-frame relative md:col-span-5">
+              <img src="/images/carbon-market-produce-night.jpg" alt="Carbon Market stalls with fruit, vegetables and lights at night" loading="lazy" width="1200" height="800" />
+              <figcaption class="absolute bottom-3 left-3 bg-[var(--market-orange)] px-3 py-2 text-xs font-black uppercase tracking-[.12em]">Market colors</figcaption>
+            </figure>
+          </div>
+
+          <div class="mt-5 grid gap-5 md:grid-cols-3">
+            <article class="border-2 border-[var(--ink)] p-6">
+              <span class="text-3xl" aria-hidden="true">◈</span>
+              <h3 class="mt-5 text-xl font-black uppercase">Shop like a local</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">Bring small cash and a reusable bag. Ask the price before buying and do not be shy to look at different stalls.</p>
+            </article>
+            <article class="border-2 border-[var(--ink)] bg-[var(--leaf)] p-6 text-white">
+              <span class="text-3xl" aria-hidden="true">◇</span>
+              <h3 class="mt-5 text-xl font-black uppercase">Wear closed shoes</h3>
+              <p class="mt-3 leading-7 text-white/80">This is an active public market. Some walkways are wet or full of delivery carts, especially at busy hours.</p>
+            </article>
+            <article class="border-2 border-[var(--ink)] bg-[var(--market-orange)] p-6">
+              <span class="text-3xl" aria-hidden="true">✦</span>
+              <h3 class="mt-5 text-xl font-black uppercase">Fold into a heritage walk</h3>
+              <p class="mt-3 leading-7 text-[var(--ink-soft)]">After the market, it is easy to continue to Magellan’s Cross, the Basilica and Fort San Pedro.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="plan" class="border-y-2 border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]">
+        <div class="shell section-pad">
+          <div class="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+            <div class="lg:sticky lg:top-28 lg:self-start">
+              <p class="kicker !text-[var(--market-orange)]">Practical guide</p>
+              <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">Location &amp; How to Visit Carbon Market in Cebu City</h2>
+              <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--market-orange)]">Before you go in</h3>
+              <p class="mt-6 max-w-md leading-7 text-white/65">Carbon is a working market. The best plan is flexible: choose your time, know your transport, and leave extra schedule room.</p>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <article class="border border-white/25 bg-white/[.05] p-6 sm:col-span-2">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-black uppercase tracking-[.18em] text-[var(--market-orange)]">Cost / what you pay</p>
+                    <h3 class="display mt-2 text-4xl">No entrance fee</h3>
+                  </div>
+                  <span class="display text-5xl text-white/20">₱0</span>
+                </div>
+                <p class="mt-4 max-w-2xl leading-7 text-white/68">Entry to the public market is free. Just budget for what you buy, food, transport and parking if you bring a car.</p>
+              </article>
+
+              <article class="border border-white/25 bg-white/[.05] p-6">
+                <p class="text-xs font-black uppercase tracking-[.18em] text-[var(--market-orange)]">Best time</p>
+                <h3 class="mt-3 text-2xl font-black">Early morning</h3>
+                <p class="mt-3 leading-7 text-white/65">For the freshest arrivals and a cooler walk. If you want a lively food-and-city atmosphere, late afternoon is also good.</p>
+                <div class="mt-5 border-t border-white/20 pt-5">
+                  <h3 class="text-lg font-black">Late afternoon</h3>
+                  <p class="mt-2 text-sm leading-6 text-white/65">For food stops, city lights and a more relaxed walk after the midday heat.</p>
+                </div>
+              </article>
+
+              <article class="border border-white/25 bg-white/[.05] p-6">
+                <p class="text-xs font-black uppercase tracking-[.18em] text-[var(--market-orange)]">Duration</p>
+                <h3 class="display mt-3 text-5xl">1–3 hours</h3>
+                <p class="mt-3 leading-7 text-white/65">Enough to walk around, eat and watch market life. Make it a half-day if you add the heritage loop.</p>
+              </article>
+
+              <article class="border border-white/25 bg-white/[.05] p-6 sm:col-span-2">
+                <p class="text-xs font-black uppercase tracking-[.18em] text-[var(--market-orange)]">Parking</p>
+                <div class="mt-3 grid gap-5 md:grid-cols-[.7fr_1.3fr]">
+                  <h3 class="display text-4xl">Inside the Carbon district</h3>
+                  <div>
+                    <p class="leading-7 text-white/68">There is parking in the redeveloped Carbon area and near Pusô Village. Because redevelopment continues, entry points and available slots can change.</p>
+                    <p class="mt-3 text-sm font-bold text-[var(--market-orange)]">Tip: follow the official parking signs and marshals; do not rely on old online route screenshots.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="border border-white/25 bg-white/[.05] p-6 sm:col-span-2">
+                <p class="text-xs font-black uppercase tracking-[.18em] text-[var(--market-orange)]">Opening hours</p>
+                <h3 class="mt-3 text-2xl font-black">Vary by zone and stall</h3>
+                <p class="mt-3 leading-7 text-white/65">Public listings usually show operations until evening, but produce, retail and food stalls do not share one opening/closing time. If you plan to visit a specific stall, check it on the day of your visit.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <WeatherPanel lang="en" />
+
+      <section id="transport" class="section-pad market-grid border-b-2 border-[var(--ink)]">
+        <div class="shell">
+          <div class="grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
+            <div>
+              <p class="kicker">Transport details</p>
+              <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">How to Get to Carbon Market in Cebu City</h2>
+              <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--tomato)]">Getting to Carbon</h3>
+              <p class="mt-6 max-w-md leading-7 text-[var(--muted)]">Do not memorize old jeepney route codes. Downtown traffic and redevelopment can change the path; destination-based riding is more reliable.</p>
+            </div>
+
+            <div class="space-y-0">
+              <article class="route-line grid grid-cols-[2rem_1fr] gap-5 pb-9">
+                <div class="z-10 grid size-8 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--market-orange)] text-xs font-black">A</div>
+                <div>
+                  <h3 class="text-xl font-black">From the Basilica / Magellan’s Cross</h3>
+                  <p class="mt-2 leading-7 text-[var(--muted)]">Walk toward the Carbon district. This is the easiest pairing if you are doing a heritage walk downtown.</p>
+                </div>
+              </article>
+              <article class="route-line grid grid-cols-[2rem_1fr] gap-5 pb-9">
+                <div class="z-10 grid size-8 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--paper)] text-xs font-black">B</div>
+                <div>
+                  <h3 class="text-xl font-black">From Pier 1</h3>
+                  <p class="mt-2 leading-7 text-[var(--muted)]">Taxi / ride app is easiest with heavy luggage. If you travel light, you can combine Plaza Independencia and Fort San Pedro into your route to Carbon.</p>
+                </div>
+              </article>
+              <article class="route-line grid grid-cols-[2rem_1fr] gap-5 pb-9">
+                <div class="z-10 grid size-8 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--paper)] text-xs font-black">C</div>
+                <div>
+                  <h3 class="text-xl font-black">From Fuente / Ayala / IT Park / SM City</h3>
+                  <p class="mt-2 leading-7 text-[var(--muted)]">Taxi or ride app for a direct trip. On the jeepney, look for a “Carbon” signboard and confirm with the driver or conductor before boarding.</p>
+                </div>
+              </article>
+              <article class="route-line grid grid-cols-[2rem_1fr] gap-5">
+                <div class="z-10 grid size-8 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--leaf)] text-xs font-black text-white">D</div>
+                <div>
+                  <h3 class="text-xl font-black">From Mactan-Cebu International Airport</h3>
+                  <p class="mt-2 leading-7 text-[var(--muted)]">A taxi or app-based ride is the most practical door-to-door option, especially if it is your first time downtown. Set “Carbon Market, M. C. Briones St” as the destination.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <TransportGuide lang="en" />
+      <VisitorServices lang="en" />
+      <MarketZones lang="en" />
+
+      <section id="food" class="section-pad overflow-hidden">
+        <div class="shell">
+          <div class="grid items-end gap-8 md:grid-cols-2">
+            <div>
+              <p class="kicker">Food nearby</p>
+              <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">Food &amp; Eating Near Carbon Market</h2>
+              <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--tomato)]">Eat without fuss</h3>
+            </div>
+            <p class="text-lg leading-8 text-[var(--muted)]">The best food plan at Carbon is not a formal reservation. Walk, see what is hot and crowded with locals, and choose from market stalls and nearby food hubs.</p>
+          </div>
+
+          <div class="mt-12 grid gap-5 lg:grid-cols-[1.15fr_.85fr]">
+            <figure class="photo-frame relative min-h-[430px]">
+              <img src="/images/carbon-market-night.jpg" alt="Carbon Market at night with stalls and people" loading="lazy" width="1400" height="933" />
+              <figcaption class="absolute bottom-4 left-4 max-w-xs bg-[var(--ink)] p-4 text-[var(--paper)]">
+                <strong class="block uppercase tracking-wider text-[var(--market-orange)]">Market appetite</strong>
+                <span class="mt-1 block text-sm leading-6 text-white/75">Do not rush; one snack, one loop, then back to your favorite stall.</span>
+              </figcaption>
+            </figure>
+
+            <div class="grid gap-5">
+              <article class="price-tag p-6">
+                <span class="text-xs font-black uppercase tracking-[.18em] text-[var(--tomato)]">01 · Pusô Village</span>
+                <h3 class="mt-3 text-2xl font-black">Food + retail hub inside the Carbon area</h3>
+                <p class="mt-3 leading-7 text-[var(--muted)]">A good stop if you want more organized food choices and seating while staying close to the market.</p>
+              </article>
+              <article class="border-2 border-[var(--ink)] bg-[var(--leaf)] p-6 text-white">
+                <span class="text-xs font-black uppercase tracking-[.18em] text-[var(--paper)]/70">02 · Carinderia &amp; stalls</span>
+                <h3 class="mt-3 text-2xl font-black">Pusô, ulam and everyday food</h3>
+                <p class="mt-3 leading-7 text-white/78">Find a busy stall, look at the freshly cooked trays, and ask what is fresh off the heat.</p>
+              </article>
+              <article class="border-2 border-[var(--ink)] bg-[var(--market-orange)] p-6">
+                <span class="text-xs font-black uppercase tracking-[.18em]">03 · Colon / downtown snacks</span>
+                <h3 class="mt-3 text-2xl font-black">Keep walking, keep tasting</h3>
+                <p class="mt-3 leading-7 text-[var(--ink-soft)]">If you come from the heritage loop, add a bakery, ngohiong and street-snack stops downtown instead of one big meal.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="nearby" class="puso-pattern border-y-2 border-[var(--ink)] text-[var(--paper)]">
+        <div class="shell section-pad">
+          <p class="kicker !text-[var(--market-orange)]">Nearby places</p>
+          <div class="mt-5 grid gap-8 lg:grid-cols-[.7fr_1.3fr]">
+            <div>
+              <h2 class="display text-4xl leading-[.95] sm:text-5xl">Landmarks &amp; Attractions Around Carbon Market</h2>
+              <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--market-orange)]">Make it an Old Cebu loop</h3>
+            </div>
+            <div class="grid gap-px border border-white/25 bg-white/25 sm:grid-cols-2">
+              {nearby.map((item, index) => (
+                <article class="bg-[var(--ink)] p-6 transition hover:bg-[var(--ink-soft)]">
+                  <span class="display text-4xl text-[var(--market-orange)]">0{index + 1}</span>
+                  <h3 class="mt-6 text-xl font-black">{item.name}</h3>
+                  <p class="mt-3 leading-7 text-white/64">{item.note}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <p class="mt-8 max-w-3xl leading-7 text-white/70">When visiting <strong class="text-[var(--market-orange)]">Carbon Market</strong>, visitors can easily explore surrounding historical landmarks and points of interest, including <strong class="text-[var(--market-orange)]">Magellan’s Cross</strong> and <strong class="text-[var(--market-orange)]">Basilica Minore del Santo Niño</strong>.</p>
+          <div class="mt-6 border border-[var(--market-orange)] bg-[var(--market-orange)]/10 p-5 text-sm leading-6 text-white/75">
+            <strong class="text-[var(--market-orange)]">Suggested flow:</strong> Carbon Market → Magellan’s Cross → Basilica del Santo Niño → Plaza Independencia → Fort San Pedro. Actual paths may change due to roadwork and redevelopment.
+          </div>
+        </div>
+      </section>
+
+      <Itineraries lang="en" />
+      <SeasonStrategy lang="en" />
+
+      <section id="history" class="section-pad border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]">
+        <div class="shell grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+          <div>
+            <p class="kicker">Carbon history</p>
+            <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">History &amp; Significance of Carbon Market</h2>
+            <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--tomato)]">An old market that still lives</h3>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-6">
+              <h3 class="text-lg font-black uppercase">Why “Carbon”?</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">The name “Carbon” (coal) is commonly explained as coming from a former coal depot at the site during the Spanish period. Historians do not fully agree, so treat this as a local explanation rather than an official fact.</p>
+            </article>
+            <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-6">
+              <h3 class="text-lg font-black uppercase">Wholesale center</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">Over decades, Carbon became Cebu’s main wholesale and retail hub for fruit, vegetables, fish, meat and dry goods — the supply for the whole city and province passes through here.</p>
+            </article>
+            <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-6">
+              <h3 class="text-lg font-black uppercase">Downtown junction</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">Because of its location near Pier 1, Colon Street and Plaza Sugbo, Carbon became a junction of commerce, transport and the everyday life of old Cebu.</p>
+            </article>
+            <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-6">
+              <h3 class="text-lg font-black uppercase">Now: redevelopment</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">Carbon Market continues to be modernized, but it remains an open public market. Expect temporary changes to entrances, stall positions and traffic flow while works continue.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <Stories lang="en" />
+      <ScienceNotes lang="en" />
+
+      <section id="reviews" class="section-pad border-b-2 border-[var(--ink)]">
+        <div class="shell grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+          <div>
+            <p class="kicker">Reviews &amp; ratings</p>
+            <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">Carbon Market Reviews &amp; Ratings</h2>
+            <p class="mt-4 text-lg font-black uppercase tracking-wide text-[var(--tomato)]">Ratings from Google Maps user reviews</p>
+          </div>
+          <div>
+            <div class="price-tag p-6 sm:p-8">
+              <div class="flex flex-wrap items-end gap-x-6 gap-y-3">
+                <span class="display text-6xl leading-none text-[var(--ink)] sm:text-7xl">{rating.value}</span>
+                <div>
+                  <span class="stars text-3xl" role="img" aria-label={`${rating.value} out of ${rating.best} based on ${rating.countLabel} Google Maps reviews`}>
+                    <span class="stars-base">★★★★★</span>
+                    <span class="stars-fill" style={`width:${starWidth}`}>★★★★★</span>
+                  </span>
+                  <p class="mt-2 text-sm font-black uppercase tracking-[.14em] text-[var(--muted)]">{rating.countLabel} reviews · Market</p>
+                </div>
+              </div>
+              <p class="mt-6 text-sm leading-6 text-[var(--muted)]">
+                Google Maps rating snapshot · {ratingSyncedAt} ·
+                <a class="font-bold underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">View all Google Maps reviews ↗</a>
+              </p>
+              <p class="mt-3 text-xs leading-5 text-[var(--muted)]">Google Maps · <time datetime={ratingSyncedAt}>{ratingSyncedAt}</time> · Recorded on this date; may change.</p>
+              <a class="mt-6 inline-flex items-center gap-3 border-2 border-[var(--ink)] bg-[var(--market-orange)] px-5 py-3.5 text-sm font-black uppercase tracking-[.12em] shadow-[5px_5px_0_var(--ink)] transition hover:-translate-y-1" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">
+                View all reviews on Google Maps <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p class="mt-5 max-w-2xl text-sm leading-6 text-[var(--muted)]">The rating and review count are shown here as a traveler reference; the real and latest reviews are on the Carbon Market Google Maps listing.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mapa" class="section-pad border-b-2 border-[var(--ink)]">
+        <div class="shell">
+          <div class="grid gap-8 lg:grid-cols-[.6fr_1.4fr]">
+            <div>
+              <p class="kicker">Map &amp; location</p>
+              <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">Carbon Market Location Map · Cebu City</h2>
+              <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--tomato)]">59 M. C. Briones St</h3>
+              <p class="mt-5 text-lg leading-8 text-[var(--muted)]">Cebu City, 6000 Cebu, Philippines · Plus code 7VRX+HM Cebu City</p>
+              <div class="mt-7 price-tag p-5">
+                <p class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">In a navigation app</p>
+                <p class="mt-2 font-bold">Search “Carbon Market” and confirm the pin is at M. C. Briones St / downtown Cebu.</p>
+                <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">Open in Google Maps <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="mt-6 text-sm leading-6 text-[var(--muted)]">
+                For official city and regional information, visit the
+                <a class="font-bold underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={govTourismUrl} target="_blank" rel="noopener noreferrer">Cebu City Government</a>
+                and the
+                <a class="font-bold underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={nationalTourismUrl} target="_blank" rel="noopener noreferrer">Philippines Department of Tourism</a>.
+              </p>
+            </div>
+            <div class="overflow-hidden border-2 border-[var(--ink)] bg-[var(--ink)] shadow-[8px_8px_0_var(--market-orange)]">
+              <iframe
+                title="Map of Carbon Market, Cebu City"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3925.629099811328!2d123.8965560769825!3d10.291438889829356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a99be492180e93%3A0xfca7d1bdb78de28f!2z5Y2h5bCN6YKm5biC5Zy6!5e0!3m2!1sen!2sph!4v1786413885743!5m2!1sen!2sph"
+                width="100%"
+                height="520"
+                class="h-[320px] w-full sm:h-[520px]"
+                style="border:0"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section-pad market-grid">
+        <div class="shell grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
+          <div>
+            <p class="kicker">FAQ · Frequently asked</p>
+            <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">Carbon Market FAQ · Cebu City</h2>
+            <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--tomato)]">Before you leave</h3>
+          </div>
+          <div class="border-t-2 border-[var(--ink)]">
+            {allFaqs.map((item) => (
+              <details class="faq-item group border-b-2 border-[var(--ink)] py-1">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-black marker:hidden">
+                  <span>{item.q}</span>
+                  <span class="faq-plus grid size-8 shrink-0 place-items-center border-2 border-[var(--ink)] bg-[var(--market-orange)] text-2xl leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="max-w-2xl pb-6 pr-10 leading-7 text-[var(--muted)]">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="section-pad border-t-2 border-[var(--ink)] bg-[var(--paper)]">
+        <div class="shell">
+          <p class="kicker">Sources</p>
+          <h2 class="display mt-5 text-4xl leading-[.95] sm:text-5xl">Sources &amp; References</h2>
+          <h3 class="mt-4 text-xl font-black uppercase tracking-wide text-[var(--tomato)]">Where the information comes from</h3>
+
+          <div class="mt-10 grid gap-px border-2 border-[var(--ink)] bg-[var(--ink)] md:grid-cols-2">
+            <article class="bg-[var(--paper)] p-6">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Google Maps · {ratingSyncedAt}</p>
+              <h3 class="mt-3 text-lg font-black">Google Maps user reviews</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">Google Maps · <time datetime={ratingSyncedAt}>{ratingSyncedAt}</time> · Recorded on this date; may change.</p>
+              <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">View all Google Maps reviews <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="bg-[var(--paper)] p-6">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Location &amp; hours</p>
+              <h3 class="mt-3 text-lg font-black">Google Maps listing of Carbon Market</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">59 M. C. Briones St, Cebu City, 6000 Cebu, Philippines · Plus code 7VRX+HM Cebu City. Operating hours and category (Market) are from the public listing.</p>
+              <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={mapsShareUrl} target="_blank" rel="noopener noreferrer nofollow">Open Google Maps <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="bg-[var(--paper)] p-6">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Official source</p>
+              <h3 class="mt-3 text-lg font-black">Cebu City Government</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">For official city announcements, traffic advisories and updates on the Carbon district redevelopment.</p>
+              <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={govTourismUrl} target="_blank" rel="noopener noreferrer">cebucity.gov.ph <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="bg-[var(--paper)] p-6">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Official tourism</p>
+              <h3 class="mt-3 text-lg font-black">Philippines Department of Tourism</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">National tourism portal for regional guidance, travel advisories and destination information in Central Visayas.</p>
+              <a class="mt-4 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.12em] underline decoration-[var(--market-orange)] decoration-2 underline-offset-4" href={nationalTourismUrl} target="_blank" rel="noopener noreferrer">tourism.gov.ph <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="bg-[var(--paper)] p-6 md:col-span-2">
+              <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">Images</p>
+              <h3 class="mt-3 text-lg font-black">Photo credits</h3>
+              <p class="mt-3 leading-7 text-[var(--muted)]">Megawide Construction Corporation, Chill and Travel, Suroy.ph, and PH Radio Travel Book. Stored locally in the site build; see the README for source credits.</p>
+            </article>
+          </div>
+
+          <p class="mt-6 max-w-3xl text-xs leading-5 text-[var(--muted)]">This website is an independent, unofficial visitor guide. Ratings and reviews come from Google Maps and are not claimed as our own; all Google links continue to point to the official listing.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t-2 border-[var(--ink)] bg-[var(--paper-deep)]">
+      <div class="shell grid gap-8 py-10 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto" />
+          <p class="mt-5 max-w-xl text-sm leading-6 text-[var(--muted)]">This website is an independent, unofficial visitor guide and has no official connection with the Cebu City Government, the Carbon Market management, or any businesses mentioned.</p>
+          <p class="mt-3 text-xs leading-5 text-[var(--muted)]">Images: Megawide Construction Corporation, Chill and Travel, Suroy.ph, and PH Radio Travel Book. Stored locally in the site build; see the README for source credits.</p>
+          <p class="mt-3 text-xs leading-5 text-[var(--muted)]">Google Maps · <time datetime={ratingSyncedAt}>{ratingSyncedAt}</time> · Recorded on this date; may change.</p>
+        </div>
+        <div class="text-left md:text-right">
+          <a href="#top" class="inline-flex border-2 border-[var(--ink)] px-4 py-3 text-xs font-black uppercase tracking-[.15em] transition hover:bg-[var(--market-orange)]">Back to top ↑</a>
+          <p class="mt-4 text-xs font-bold uppercase tracking-[.12em] text-[var(--muted)]">Cebu City · Philippines</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
