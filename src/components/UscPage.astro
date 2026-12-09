@@ -1,0 +1,20 @@
+---
+import '../styles/global.css';
+import AttractionHeader from './AttractionHeader.astro';
+import AttractionFooter from './AttractionFooter.astro';
+import AttractionPractical from './AttractionPractical.astro';
+import { usc } from '../data/usc';
+const { lang } = Astro.props as {lang: keyof typeof usc};
+const c = usc[lang];
+const prefix = lang === 'ceb' ? '/' : `/${lang}/`;
+const path = `${prefix}university-san-carlos-museum/`;
+const origin = (Astro.site ?? new URL('https://cebucarbon.com')).origin;
+const image = '/images/usc-museum-original.png';
+const schema = {'@context':'https://schema.org','@type':'Museum',name:c.title,description:c.desc,url:origin+path,address:{'@type':'PostalAddress',streetAddress:'P. del Rosario Street, Downtown Campus',addressLocality:'Cebu City',addressCountry:'PH'}};
+const faq = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:c.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
+---
+<!doctype html><html lang={lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{c.title} | Carbon Market Cebu</title><meta name="description" content={c.desc}/><link rel="canonical" href={origin+path}/>{(['ceb','fil','en'] as const).map(l=><link rel="alternate" hreflang={l} href={origin+(l==='ceb'?'/':`/${l}/`)+'university-san-carlos-museum/'}/>)}<link rel="alternate" hreflang="x-default" href={origin+'/en/university-san-carlos-museum/'}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/><script type="application/ld+json" set:html={JSON.stringify(faq)}/></head><body id="top">
+<AttractionHeader lang={lang} slug="university-san-carlos-museum" />
+<main id="main"><section class="market-grid border-b-2 border-[var(--ink)]"><div class="shell grid gap-8 py-12 lg:grid-cols-2"><div><p class="kicker">Cebu City · Philippines</p><h1 class="display mt-6 text-5xl">{c.title}</h1><p class="mt-6 text-xl leading-8">{c.intro}</p><p class="mt-6"><a class="font-bold underline" href="https://www.google.com/maps/search/?api=1&query=University+of+San+Carlos+Museum+Downtown+Campus+Cebu">{c.map} ↗</a></p></div><figure><img src={image} alt={lang === 'ceb' ? 'Handumanan Gallery sa USC Museum' : lang === 'fil' ? 'Handumanan Gallery sa USC Museum' : 'Handumanan Gallery at USC Museum'} width="1448" height="1086"/><figcaption class="mt-2 text-sm"><a href="https://commons.wikimedia.org/wiki/User:P1234589">{c.photo}</a> · <a href="https://commons.wikimedia.org/wiki/File:Handumanan_Gallery_USC_Museum_Downtown_Campus.png">Wikimedia Commons</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure></div></section>
+<AttractionPractical lang={lang} name={c.title} address='P. del Rosario Street, Downtown Campus' mapUrl='https://www.google.com/maps/search/?api=1&query=University+of+San+Carlos+Museum+Downtown+Campus+Cebu' />
+<section class="shell py-12"><h2 class="display text-4xl">{c.visit}</h2><p class="mt-5 max-w-3xl leading-8">{c.body}</p><p class="mt-5"><a class="underline" href="https://usc.edu.ph/catholic-educational-institution-academics/museums">{c.source} ↗</a> · <a class="underline" href="https://usc.edu.ph/catholic-educational-institution-contact-us">{c.booking} ↗</a></p><p class="mt-6"><a class="font-bold underline" href={prefix+'sto-rosario-parish/'}>Sto. Rosario Parish ↗</a></p><nav class="mt-8 flex flex-wrap gap-5" aria-label={lang === 'ceb' ? 'Duol' : lang === 'fil' ? 'Malapit' : 'Nearby'}><a class="font-bold underline" href={prefix+'national-museum-cebu/'}>National Museum of the Philippines – Cebu ↗</a><a class="font-bold underline" href={prefix+'cebu-metropolitan-cathedral/'}>Cebu Metropolitan Cathedral ↗</a></nav><h2 class="display mt-12 text-4xl">{c.faqTitle}</h2>{c.faqs.map(([q,a])=><section class="mt-6 max-w-3xl"><h3 class="text-xl font-bold">{q}</h3><p class="mt-2 leading-7">{a}</p></section>)}</section></main><AttractionFooter lang={lang} /></body></html>

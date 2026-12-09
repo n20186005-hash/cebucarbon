@@ -253,9 +253,10 @@ const observed = snapshot?.observedAt
   if (root && mapElement) {
     const labels = JSON.parse(mapElement.textContent || '{}') as Record<
       string,
-      { icon: string; ceb: string; fil: string; wetness: string }
+      { icon: string; ceb: string; fil: string; en: string; wetness: string }
     >;
-    const lang = root.getAttribute('data-weather-lang') === 'fil' ? 'fil' : 'ceb';
+    const requestedLang = root.getAttribute('data-weather-lang');
+    const lang = requestedLang === 'en' ? 'en' : requestedLang === 'fil' ? 'fil' : 'ceb';
 
     const stringsElement = document.getElementById('weather-strings');
     const dictionary = JSON.parse(stringsElement ? stringsElement.textContent || '{}' : '{}') as {
@@ -266,7 +267,7 @@ const observed = snapshot?.observedAt
     const umbrellaWords = dictionary.umbrella || {};
 
     const labelFor = (code: number) =>
-      labels[String(code)] || labels['3'] || { icon: '☁', ceb: '', fil: '', wetness: 'dry' };
+      labels[String(code)] || labels['3'] || { icon: '☁', ceb: '', fil: '', en: '', wetness: 'dry' };
 
     const set = (name: string, value: string | number | null | undefined, scope?: Element | null) => {
       const host: Element = scope || root;

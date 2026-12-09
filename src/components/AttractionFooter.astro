@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const labels = {
+  ceb: { disclaimer:'Kini nga website usa ka independent, dili opisyal nga visitor guide ug walay opisyal nga koneksyon sa Cebu City Government, Carbon Market management, o mga negosyo nga gihisgutan.', top:'Balik sa ibabaw', city:'Cebu City · Philippines' },
+  fil: { disclaimer:'Ang website na ito ay isang independiyente, hindi opisyal na gabay sa pagbisita at walang opisyal na koneksyon sa Pamahalaan ng Lungsod ng Cebu, pamamahala ng Carbon Market, o mga negosyong binanggit.', top:'Bumalik sa itaas', city:'Lungsod ng Cebu · Pilipinas' },
+  en: { disclaimer:'This website is an independent, unofficial visitor guide and has no official connection with the Cebu City Government, the Carbon Market management, or any businesses mentioned.', top:'Back to top', city:'Cebu City · Philippines' },
+} as const;
+const t = labels[lang];
+---
+<footer class="border-t-2 border-[var(--ink)] bg-[var(--paper-deep)]">
+  <div class="shell grid gap-8 py-10 md:grid-cols-[1fr_auto] md:items-end">
+    <div><img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto" /><p class="mt-5 max-w-xl text-sm leading-6 text-[var(--muted)]">{t.disclaimer}</p></div>
+    <div class="text-left md:text-right"><a href="#top" class="inline-flex border-2 border-[var(--ink)] px-4 py-3 text-xs font-black uppercase tracking-[.15em] transition hover:bg-[var(--market-orange)]">{t.top} ↑</a><p class="mt-4 text-xs font-bold uppercase tracking-[.12em] text-[var(--muted)]">{t.city}</p></div>
+  </div>
+</footer>

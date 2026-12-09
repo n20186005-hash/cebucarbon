@@ -1,0 +1,20 @@
+---
+import '../styles/global.css';
+import AttractionHeader from './AttractionHeader.astro';
+import AttractionFooter from './AttractionFooter.astro';
+import AttractionPractical from './AttractionPractical.astro';
+import { museum } from '../data/museum';
+const { lang } = Astro.props as {lang: keyof typeof museum};
+const c = museum[lang];
+const prefix = lang === 'ceb' ? '/' : `/${lang}/`;
+const path = `${prefix}national-museum-cebu/`;
+const origin = (Astro.site ?? new URL('https://cebucarbon.com')).origin;
+const image = '/images/national-museum-cebu-exterior.jpg';
+const schema = {'@context':'https://schema.org','@type':'Museum',name:c.title,description:c.desc,url:origin+path,address:{'@type':'PostalAddress',streetAddress:'A. Pigafetta St., Brgy. San Roque (Ciudad)',addressLocality:'Cebu City',addressCountry:'PH'}};
+const faq = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:c.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
+---
+<!doctype html><html lang={lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{c.title} | Carbon Market Cebu</title><meta name="description" content={c.desc}/><link rel="canonical" href={origin+path}/>{(['ceb','fil','en'] as const).map(l=><link rel="alternate" hreflang={l} href={origin+(l==='ceb'?'/':`/${l}/`)+'national-museum-cebu/'}/>)}<link rel="alternate" hreflang="x-default" href={origin+'/en/national-museum-cebu/'}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/><script type="application/ld+json" set:html={JSON.stringify(faq)}/></head><body id="top">
+<AttractionHeader lang={lang} slug="national-museum-cebu" />
+<main id="main"><section class="market-grid border-b-2 border-[var(--ink)]"><div class="shell grid gap-8 py-12 lg:grid-cols-2"><div><p class="kicker">Cebu City · Philippines</p><h1 class="display mt-6 text-5xl">{c.title}</h1><p class="mt-6 text-xl leading-8">{c.intro}</p><p class="mt-6"><a class="font-bold underline" href="https://www.google.com/maps/search/?api=1&query=National+Museum+of+the+Philippines+Cebu">{c.map} ↗</a></p></div><figure><img src={image} alt={c.title} width="3841" height="2881"/><figcaption class="mt-2 text-sm"><a href="https://commons.wikimedia.org/wiki/File:Malaca%C3%B1an_sa_Sugbo_building_(National_Museum_of_the_Philippines_-_Cebu),_August_2926.jpg">{c.photo}</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure></div></section>
+<AttractionPractical lang={lang} name={c.title} address='A. Pigafetta St., Brgy. San Roque (Ciudad)' mapUrl='https://www.google.com/maps/search/?api=1&query=National+Museum+of+the+Philippines+Cebu' />
+<section class="shell py-12"><h2 class="display text-4xl">{c.visit}</h2><p class="mt-5 max-w-3xl leading-8">{c.body}</p><p class="mt-5"><a class="underline" href="https://www.nationalmuseum.gov.ph/nmp-cebu-2/">{c.source} ↗</a> · <a class="underline" href="https://reservation.nationalmuseum.gov.ph/reservation/book/region-museum">{c.booking} ↗</a></p><nav class="mt-8 flex flex-wrap gap-5" aria-label={lang === 'ceb' ? 'Duol' : lang === 'fil' ? 'Malapit' : 'Nearby'}><a class="font-bold underline" href={prefix+'casa-gorordo-museum/'}>Casa Gorordo Museum ↗</a><a class="font-bold underline" href={prefix+'cebu-metropolitan-cathedral/'}>Cebu Metropolitan Cathedral ↗</a></nav><h2 class="display mt-12 text-4xl">{c.faqTitle}</h2>{c.faqs.map(([q,a])=><section class="mt-6 max-w-3xl"><h3 class="text-xl font-bold">{q}</h3><p class="mt-2 leading-7">{a}</p></section>)}</section></main><AttractionFooter lang={lang} /></body></html>

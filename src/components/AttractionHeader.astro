@@ -1,0 +1,29 @@
+---
+import type { Lang } from '../data/content';
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const prefix = lang === 'ceb' ? '/' : `/${lang}/`;
+const labels = {
+  ceb: { nav:'Pangunang nabigasyon', language:'Pagpili sa sinultian', about:'Mahitungod', weather:'Panahon', getting:'Transportasyon', zones:'Mga bahin', food:'Pagkaon', nearby:'Duol', routes:'Ruta', reviews:'Rebyu', map:'Mapa', skip:'Laktawi ngadto sa sulod' },
+  fil: { nav:'Pangunahing nabigasyon', language:'Pagpili ng wika', about:'Tungkol', weather:'Panahon', getting:'Transportasyon', zones:'Mga bahagi', food:'Pagkain', nearby:'Malapit', routes:'Ruta', reviews:'Rebyu', map:'Mapa', skip:'Laktawan patungo sa nilalaman' },
+  en: { nav:'Main navigation', language:'Language selector', about:'About', weather:'Weather', getting:'Getting here', zones:'Market sections', food:'Food', nearby:'Nearby', routes:'Routes', reviews:'Reviews', map:'Map', skip:'Skip to content' },
+} as const;
+const t = labels[lang];
+const navigation = [['about',t.about],['weather',t.weather],['getting-here',t.getting],['zones',t.zones],['food',t.food],['nearby',t.nearby],['itineraries',t.routes],['reviews',t.reviews],['faq','FAQ']];
+const languages = [['ceb','Cebuano'],['fil','Filipino'],['en','English']] as const;
+---
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-[var(--market-orange)] focus:px-4 focus:py-3 focus:font-bold">{t.skip}</a>
+<header class="sticky top-0 z-50 border-b-2 border-[var(--ink)] bg-[color:rgba(243,234,213,.94)] backdrop-blur-md">
+  <div class="shell flex flex-wrap min-h-18 items-center justify-between gap-3 py-3">
+    <a href={prefix} class="shrink-0"><img src="/logo.svg" width="242" height="64" alt="Pamilihang Carbon" class="h-12 w-auto sm:h-13" /></a>
+    <nav aria-label={t.nav} class="hidden min-w-0 flex-wrap items-center gap-4 text-[12px] font-extrabold uppercase tracking-[.12em] xl:flex">
+      {navigation.map(([id,label]) => <a class="nav-link" href={`${prefix}#${id}`}>{label}</a>)}
+    </nav>
+    <div class="flex flex-wrap items-center gap-2">
+      <div role="group" aria-label={t.language} class="flex items-center border-2 border-[var(--ink)] text-[11px] font-black uppercase tracking-[.14em]">
+        {languages.map(([code,label], index) => <a href={`${code === 'ceb' ? '/' : `/${code}/`}${slug}/`} lang={code} aria-current={lang === code ? 'page' : undefined} class:list={['px-3 py-2.5 text-[var(--ink)]',index < 2 && 'border-r-2 border-[var(--ink)]',lang === code ? 'bg-[var(--market-orange)]' : 'bg-[var(--paper)] hover:bg-white/50 transition']}>{label}</a>)}
+      </div>
+      <a href={`${prefix}#mapa`} class="border-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 text-xs font-black uppercase tracking-[.14em] text-[var(--paper)] shadow-[4px_4px_0_var(--market-orange)] transition hover:-translate-y-0.5">{t.map}</a>
+    </div>
+  </div>
+</header>
