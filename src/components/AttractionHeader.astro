@@ -23,7 +23,7 @@ const languages = [['ceb','Cebuano'],['fil','Filipino'],['en','English']] as con
       <div role="group" aria-label={t.language} class="flex items-center border-2 border-[var(--ink)] text-[11px] font-black uppercase tracking-[.14em]">
         {languages.map(([code,label], index) => <a href={`${code === 'ceb' ? '/' : `/${code}/`}${slug}/`} lang={code} aria-current={lang === code ? 'page' : undefined} class:list={['px-3 py-2.5 text-[var(--ink)]',index < 2 && 'border-r-2 border-[var(--ink)]',lang === code ? 'bg-[var(--market-orange)]' : 'bg-[var(--paper)] hover:bg-white/50 transition']}>{label}</a>)}
       </div>
-      <a href={`${prefix}#mapa`} class="border-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 text-xs font-black uppercase tracking-[.14em] text-[var(--paper)] shadow-[4px_4px_0_var(--market-orange)] transition hover:-translate-y-0.5">{t.map}</a>
+      <a href={`${prefix}#mapa`} class:list={["border-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 text-xs font-black uppercase tracking-[.14em] text-[var(--paper)] shadow-[4px_4px_0_var(--market-orange)] transition hover:-translate-y-0.5", slug !== "sto-rosario-parish" && "text-[var(--paper)]!"]}>{t.map}</a>
     </div>
   </div>
 </header>
