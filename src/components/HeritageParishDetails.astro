@@ -1,0 +1,9 @@
+---
+import type {Lang} from '../data/content';
+import {heritageParishDetails} from '../data/heritage-parish-details';
+interface Props {lang:Lang; place:keyof typeof heritageParishDetails}
+const {lang,place}=Astro.props;const c=heritageParishDetails[place][lang];
+const labels={en:{address:'Address',route:'A suggested visit',question:'Practical question',source:'Official information'},fil:{address:'Address',route:'Mungkahing pagbisita',question:'Praktikal na tanong',source:'Opisyal na impormasyon'},ceb:{address:'Adres',route:'Gisugyot nga pagbisita',question:'Praktikal nga pangutana',source:'Opisyal nga impormasyon'}} as const;
+const source={redemptorist:'https://thearchdioceseofcebu.com/parish/our-mother-of-perpetual-help-parish-redemptorists/',museum:'https://thearchdioceseofcebu.com/commission/archdiocesan-museum-of-cebu/',guadalupe:'https://thearchdioceseofcebu.com/parish/archdiocesan-shrine-of-our-lady-of-guadalupe/',lourdes:'https://www.donbosco.ph/our-identity/our-communities/'} as const;const t=labels[lang];
+---
+<section class="border-b-2 border-[var(--ink)] bg-[var(--paper)]"><div class="shell py-12"><h2 class="display text-3xl sm:text-4xl">{c.about}</h2><p class="mt-5 max-w-3xl leading-8">{c.manager}</p><p class="mt-4"><a class="font-bold underline" href={source[place]}>{t.source} ↗</a></p></div></section><section class="border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]"><div class="shell py-12"><p class="max-w-3xl leading-8">{c.detail}</p><p class="mt-5 leading-7"><strong>{t.address}:</strong> {c.address}</p><h2 class="display mt-8 text-3xl">{t.route}</h2><ol class="mt-4 list-decimal space-y-3 pl-6 max-w-3xl">{c.steps.map(step=><li class="leading-7">{step}</li>)}</ol><h3 class="mt-8 text-xl font-black">{t.question}</h3><h4 class="mt-4 font-bold">{c.q}</h4><p class="mt-2 max-w-3xl leading-7">{c.a}</p></div></section>
