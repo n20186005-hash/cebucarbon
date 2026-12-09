@@ -3,7 +3,7 @@ import type {Lang} from '../data/content';
 import {churchVisitDetails} from '../data/church-visit-details';
 interface Props {lang:Lang; place:keyof typeof churchVisitDetails}
 const {lang,place}=Astro.props; const c=churchVisitDetails[place][lang];
-const labels={en:{address:'Address',route:'A suggested visit',question:'Practical question',source:'Official information'},fil:{address:'Address',route:'Mungkahing pagbisita',question:'Praktikal na tanong',source:'Opisyal na impormasyon'},ceb:{address:'Adres',route:'Gisugyot nga pagbisita',question:'Praktikal nga pangutana',source:'Opisyal nga impormasyon'}} as const;
+const labels={en:{address:'Address',route:'A suggested visit',question:'Practical question',source:'Official information'},fil:{address:'Adres',route:'Mungkahing pagbisita',question:'Praktikal na tanong',source:'Opisyal na impormasyon'},ceb:{address:'Adres',route:'Gisugyot nga pagbisita',question:'Praktikal nga pangutana',source:'Opisyal nga impormasyon'}} as const;
 const source={carmel:'https://agustinosrecoletos.com/filipinas/',chapel:'https://www.smprime.com/latest_news/san-pedro-calungsod-chapel-rises-at-the-sm-seaside-complex/',sacred:'https://thearchdioceseofcebu.com/parish/archdiocesan-shrine-of-the-most-sacred-heart-of-jesus/',pasil:'https://www.donbosco.ph/our-identity/our-communities/'} as const;
 const t=labels[lang];
 ---

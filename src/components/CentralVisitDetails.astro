@@ -3,7 +3,7 @@ import type {Lang} from '../data/content';
 import {centralVisits} from '../data/central-visits';
 interface Props {lang:Lang; place:keyof typeof centralVisits}
 const {lang,place}=Astro.props;const c=centralVisits[place][lang];
-const titles={en:{focus:'What to notice',address:'Address',route:'A suggested route',faq:'Before you go'},fil:{focus:'Mga mapapansin',address:'Address',route:'Mungkahing ruta',faq:'Bago pumunta'},ceb:{focus:'Mga matikdan',address:'Adres',route:'Gisugyot nga ruta',faq:'Sa dili pa moadto'}} as const;
+const titles={en:{focus:'What to notice',address:'Address',route:'A suggested route',faq:'Before you go'},fil:{focus:'Mga mapapansin',address:'Adres',route:'Mungkahing ruta',faq:'Bago pumunta'},ceb:{focus:'Mga matikdan',address:'Adres',route:'Gisugyot nga ruta',faq:'Sa dili pa moadto'}} as const;
 const source={cathedral:'https://thearchdioceseofcebu.com/parish/cebu-metropolitan-cathedral/',chinese:'https://www.sugbuchinese.com/contactus',usc:'https://usc.edu.ph/catholic-educational-institution-academics/museums',sanNicolas:'https://thearchdioceseofcebu.com/parish/archdiocesan-shrine-of-san-nicolas-de-tolentino/'} as const;
 const t=titles[lang];
 ---
