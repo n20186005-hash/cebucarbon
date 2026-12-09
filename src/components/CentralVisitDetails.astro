@@ -1,0 +1,10 @@
+---
+import type {Lang} from '../data/content';
+import {centralVisits} from '../data/central-visits';
+interface Props {lang:Lang; place:keyof typeof centralVisits}
+const {lang,place}=Astro.props;const c=centralVisits[place][lang];
+const titles={en:{focus:'What to notice',address:'Address',route:'A suggested route',faq:'Before you go'},fil:{focus:'Mga mapapansin',address:'Address',route:'Mungkahing ruta',faq:'Bago pumunta'},ceb:{focus:'Mga matikdan',address:'Adres',route:'Gisugyot nga ruta',faq:'Sa dili pa moadto'}} as const;
+const source={cathedral:'https://thearchdioceseofcebu.com/parish/cebu-metropolitan-cathedral/',chinese:'https://www.sugbuchinese.com/contactus',usc:'https://usc.edu.ph/catholic-educational-institution-academics/museums',sanNicolas:'https://thearchdioceseofcebu.com/parish/archdiocesan-shrine-of-san-nicolas-de-tolentino/'} as const;
+const t=titles[lang];
+---
+<section class="border-b-2 border-[var(--ink)] bg-[var(--paper)]"><div class="shell py-12"><h2 class="display text-3xl sm:text-4xl">{c.about}</h2><p class="mt-5 max-w-3xl leading-8">{c.manager}</p><p class="mt-4"><a class="font-bold underline" href={source[place]}>{lang==='en'?'Official information':lang==='fil'?'Opisyal na impormasyon':'Opisyal nga impormasyon'} ↗</a></p></div></section><section class="border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]"><div class="shell py-12"><h2 class="display text-3xl sm:text-4xl">{t.focus}</h2><p class="mt-5 max-w-3xl leading-8">{c.focus}</p><p class="mt-5 leading-7"><strong>{t.address}:</strong> {c.address}</p><h3 class="mt-8 text-xl font-black">{t.route}</h3><ol class="mt-4 list-decimal space-y-3 pl-6 max-w-3xl">{c.steps.map(s=><li class="leading-7">{s}</li>)}</ol><h3 class="mt-8 text-xl font-black">{t.faq}</h3><h4 class="mt-4 font-bold">{c.q}</h4><p class="mt-2 max-w-3xl leading-7">{c.a}</p></div></section>
