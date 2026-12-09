@@ -1,0 +1,9 @@
+---
+import type {Lang} from '../data/content';
+import {civicVisitDetails} from '../data/civic-visit-details';
+interface Props {lang:Lang; place:keyof typeof civicVisitDetails}
+const {lang,place}=Astro.props;const c=civicVisitDetails[place][lang];
+const labels={en:{focus:'Explore the place',address:'Address',route:'A suggested visit',question:'Practical question',source:'History and visitor information'},fil:{focus:'Kilalanin ang lugar',address:'Address',route:'Mungkahing pagbisita',question:'Praktikal na tanong',source:'Kasaysayan at impormasyon sa pagbisita'},ceb:{focus:'Ilha ang dapit',address:'Adres',route:'Gisugyot nga pagbisita',question:'Praktikal nga pangutana',source:'Kasaysayan ug impormasyon sa pagbisita'}} as const;
+const source={plaza:'https://www.cebu.gov.ph/history/',heritage:'https://www.cebu.gov.ph/history/',capitol:'https://nhcphistoricsites.blogspot.com/2011/10/cebu-provincial-capitol.html',rizal:'https://nhcphistoricsites.blogspot.com/2025/12/rizal-memorial-library-and-museum.html'} as const;const t=labels[lang];
+---
+<section class="border-b-2 border-[var(--ink)] bg-[var(--paper)]"><div class="shell py-12"><h2 class="display text-3xl sm:text-4xl">{c.about}</h2><p class="mt-5 max-w-3xl leading-8">{c.manager}</p><p class="mt-4"><a class="font-bold underline" href={source[place]}>{t.source} ↗</a></p></div></section><section class="border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]"><div class="shell py-12"><h2 class="display text-3xl sm:text-4xl">{t.focus}</h2><p class="mt-5 max-w-3xl leading-8">{c.detail}</p><p class="mt-5 leading-7"><strong>{t.address}:</strong> {c.address}</p><h3 class="mt-8 text-xl font-black">{t.route}</h3><ol class="mt-4 list-decimal space-y-3 pl-6 max-w-3xl">{c.steps.map(step=><li class="leading-7">{step}</li>)}</ol><h3 class="mt-8 text-xl font-black">{t.question}</h3><h4 class="mt-4 font-bold">{c.q}</h4><p class="mt-2 max-w-3xl leading-7">{c.a}</p></div></section>
