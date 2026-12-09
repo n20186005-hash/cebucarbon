@@ -11,7 +11,7 @@ const prefix = lang === 'ceb' ? '/' : `/${lang}/`;
 const slug = 'bradford-memorial-church-cebu';
 const path = `${prefix}${slug}/`;
 const origin = (Astro.site ?? new URL('https://cebucarbon.com')).origin;
-const map = 'https://www.google.com/maps/search/?api=1&query=Bradford+Memorial+Church+Osmena+Boulevard+Cebu+City';
+const map = 'https://www.google.com/maps/search/?api=1&query=Matilda+L+Bradford+Memorial+Church&query_place_id=ChIJh7WURVCZqTMRzk3hPIXbVgI';
 const place = {'@context':'https://schema.org','@type':'Church',name:c.title,description:c.desc,url:origin+path,address:{'@type':'PostalAddress',streetAddress:'Osmeña Boulevard',addressLocality:'Cebu City',addressCountry:'PH'}};
 const faq = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:c.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
 ---

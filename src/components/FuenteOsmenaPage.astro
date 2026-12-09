@@ -11,7 +11,7 @@ const prefix = lang === 'ceb' ? '/' : `/${lang}/`;
 const slug = 'fuente-osmena-circle';
 const path = `${prefix}${slug}/`;
 const origin = (Astro.site ?? new URL('https://cebucarbon.com')).origin;
-const map = 'https://www.google.com/maps/search/?api=1&query=Fuente+Osmena+Circle+Osmena+Boulevard+Cebu+City';
+const map = 'https://www.google.com/maps/place/Osme%C3%B1a+Fountain,+Cebu+City,+6000+Cebu,+Philippines/@10.2988468,123.9009942,17z/data=!4m6!3m5!1s0x33a9994ef61bab03:0xf8bc04e938bf8bd7!8m2!3d10.3098546!4d123.8931524!16s%2Fg%2F11c71cxyd0';
 const place = {'@context':'https://schema.org','@type':'Park',name:c.title,description:c.desc,url:origin+path,address:{'@type':'PostalAddress',streetAddress:'Osmeña Boulevard at General Maxilom Avenue',addressLocality:'Cebu City',addressCountry:'PH'}};
 const faq = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:c.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
 ---

@@ -15,7 +15,7 @@ export const archdiocesanMuseum = {
     "faqs": [
       [
         "Where is the museum?",
-        "The Archdiocese lists it at the corner of Mabini and P. Gomez Streets in Cebu City, near the cathedral."
+        "Use the museum pin beside Cebu Metropolitan Cathedral. Look for the two-storey building with a stone ground floor and a wooden upper storey."
       ],
       [
         "Is it the same as the cathedral?",
@@ -55,7 +55,7 @@ export const archdiocesanMuseum = {
     "faqs": [
       [
         "Saan ang museo?",
-        "Nakalista ito sa arkidiyosesis sa kanto ng Mabini at P. Gomez Streets sa Cebu City, malapit sa katedral."
+        "Sundan ang marka ng museo sa mapa, sa tabi ng Cebu Metropolitan Cathedral. Hanapin ang dalawang palapag na gusali na bato ang ibaba at kahoy ang itaas."
       ],
       [
         "Katedral din ba ito?",
@@ -95,7 +95,7 @@ export const archdiocesanMuseum = {
     "faqs": [
       [
         "Asa ang museyo?",
-        "Gilista kini sa arkidiyosesis sa eskina sa Mabini ug P. Gomez Streets sa Cebu City, duol sa katedral."
+        "Sunda ang marka sa museyo sa mapa, tupad sa Cebu Metropolitan Cathedral. Pangitaa ang duha ka andana nga bilding nga bato ang ubos ug kahoy ang ibabaw."
       ],
       [
         "Mao ba kini ang katedral?",
