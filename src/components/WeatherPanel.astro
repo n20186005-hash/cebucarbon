@@ -207,12 +207,12 @@ const observed = snapshot?.observedAt
             <p class="text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">{t.forecastLabel}</p>
             <ul class="mt-4 grid gap-px border-2 border-[var(--ink)] bg-[var(--ink)]">
               {days.map((day, index) => (
-                <li class="grid grid-cols-[1.1fr_auto_1fr_auto] items-center gap-3 bg-[var(--paper)] p-4 sm:grid-cols-[1.2fr_auto_1fr_1fr_auto]" data-wx-day={index}>
+                <li class="grid grid-cols-[minmax(0,1.1fr)_auto_minmax(0,1fr)] items-center gap-2 bg-[var(--paper)] p-4 sm:grid-cols-[1.2fr_auto_1fr_1fr_auto] sm:gap-3" data-wx-day={index}>
                   <span class="text-sm font-black uppercase tracking-wide">{dayName(day.date, day.weekdayIndex, index)} <span class="ml-1 font-normal normal-case tracking-normal text-[var(--muted)]">{shortDate(day.date)}</span></span>
                   <span class="text-2xl leading-none" data-wx="day-icon">{iconFor(day.code)}</span>
                   <span class="hidden text-xs leading-4 text-[var(--muted)] sm:block" data-wx="day-desc">{describe(day.code)}</span>
-                  <span class="whitespace-nowrap text-sm font-bold">
-                    <span data-wx="tmax">{round(day.tempMax)}</span>° / <span class="text-[var(--muted)]" data-wx="tmin">{round(day.tempMin)}</span>°
+                  <span class="text-sm font-bold sm:whitespace-nowrap">
+                    <span class="inline-block whitespace-nowrap"><span data-wx="tmax">{round(day.tempMax)}</span>° / <span class="text-[var(--muted)]" data-wx="tmin">{round(day.tempMin)}</span>°</span>
                     <span class="ml-2 inline-flex items-center gap-1 text-[color:var(--market-orange)]">☂ <span data-wx="day-pop">{round(day.precipitationProbability)}</span>%</span>
                     <span class="ml-2 inline-flex items-center gap-1 text-[var(--muted)]">≋ <span data-wx="day-wind">{round(day.windMax)}</span> km/h</span>
                   </span>
