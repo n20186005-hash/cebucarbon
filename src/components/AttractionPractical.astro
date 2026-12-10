@@ -1,20 +1,64 @@
 ---
 import type { Lang } from '../data/content';
-interface Props { lang: Lang; name: string; address: string; mapUrl: string }
-const { lang, name, address, mapUrl } = Astro.props;
+import { visitorLabels, type VisitorFacts } from '../data/visitor-facts';
+interface Props { lang: Lang; name: string; address: string; mapUrl: string; facts?: VisitorFacts; existingDetails?: boolean; walkNote?: { approach: string; observation: string } }
+const { lang, name, address, mapUrl, facts, existingDetails, walkNote } = Astro.props;
 const t = {
-  ceb: { kicker:'Praktikal nga impormasyon', title:'Lokasyon ug pag-adto', address:'Lokasyon', transport:'Transportasyon', arrival:'Ibutang ang ngalan sa destinasyon sa mapa o ipakita kini sa drayber sa taxi. Kon maglakaw, paggahin og panahon sa pagtabok sa abalang kadalanan sa downtown.', reviews:'Mga pagsusi sa bisita', reviewText:'Tan-awa ang kasamtangang rating ug mga komento sa mga bisita sa Google Maps para niining dapita.', action:'Ablihi ang mapa ug mga pagsusi' },
-  fil: { kicker:'Praktikal na impormasyon', title:'Lokasyon at pagpunta', address:'Lokasyon', transport:'Transportasyon', arrival:'Ilagay ang pangalan ng destinasyon sa mapa o ipakita ito sa drayber ng taxi. Kung maglalakad, maglaan ng oras sa pagtawid sa mga abalang kalsada sa downtown.', reviews:'Mga pagsusuri ng bisita', reviewText:'Tingnan ang kasalukuyang rating at mga komento ng bisita sa Google Maps para sa lugar na ito.', action:'Buksan ang mapa at mga pagsusuri' },
-  en: { kicker:'Practical information', title:'Location and getting there', address:'Location', transport:'Transport', arrival:'Enter the destination name in a map or show it to a taxi driver. If walking, allow time to cross downtown’s busy streets.', reviews:'Visitor reviews', reviewText:'See the current rating and visitor comments for this place on Google Maps.', action:'Open map and visitor reviews' },
+  ceb: { kicker:'Praktikal nga impormasyon', title:'Lokasyon ug pag-adto', address:'Lokasyon', transport:'Transportasyon', observation:'Tan-awon ug hulagwayan', arrival:'Ibutang ang ngalan sa destinasyon sa mapa o ipakita kini sa drayber sa taxi. Kon maglakaw, paggahin og panahon sa pagtabok sa abalang kadalanan sa downtown.', reviews:'Mga pagsusi sa bisita', reviewText:'Tan-awa ang kasamtangang rating ug mga komento sa mga bisita sa Google Maps para niining dapita.', action:'Ablihi ang mapa ug mga pagsusi' },
+  fil: { kicker:'Praktikal na impormasyon', title:'Lokasyon at pagpunta', address:'Lokasyon', transport:'Transportasyon', observation:'Pansinin at kunan ng larawan', arrival:'Ilagay ang pangalan ng destinasyon sa mapa o ipakita ito sa drayber ng taxi. Kung maglalakad, maglaan ng oras sa pagtawid sa mga abalang kalsada sa downtown.', reviews:'Mga pagsusuri ng bisita', reviewText:'Tingnan ang kasalukuyang rating at mga komento ng bisita sa Google Maps para sa lugar na ito.', action:'Buksan ang mapa at mga pagsusuri' },
+  en: { kicker:'Practical information', title:'Location and getting there', address:'Location', transport:'Transport', observation:'What to look for and photograph', arrival:'Enter the destination name in a map or show it to a taxi driver. If walking, allow time to cross downtown’s busy streets.', reviews:'Visitor reviews', reviewText:'See the current rating and visitor comments for this place on Google Maps.', action:'Open map and visitor reviews' },
 } as const;
 const x = t[lang];
+const labels = visitorLabels[lang];
+const rows = facts ? [
+  ...(!existingDetails ? [
+  [labels.type, facts.type[lang]],
+  [labels.operator, facts.operator],
+  [labels.hours, facts.hours?.[lang]],
+  [labels.admission, facts.admission?.[lang]],
+  ] : []),
+  [labels.contact, facts.phone],
+].filter(([, value]) => Boolean(value)) : [];
 ---
 <section class="section-pad border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]" aria-labelledby="practical-title">
   <div class="shell"><p class="kicker">{x.kicker}</p><h2 id="practical-title" class="display mt-5 text-3xl sm:text-4xl">{x.title}</h2>
+    {facts && (
+      <div class="mt-8 border-2 border-[var(--ink)] bg-[var(--paper)] p-5">
+        <dl class="grid gap-4 sm:grid-cols-2">
+          {rows.map(([label, value]) => (
+            <div class="min-w-0 border-b border-[var(--line)] pb-3">
+              <dt class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{label}</dt>
+              <dd class="mt-2 [overflow-wrap:anywhere]">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="mt-4 inline-block font-bold underline" href={facts.source} target="_blank" rel="noopener noreferrer">{labels.source} ↗</a>
+      </div>
+    )}
     <div class="mt-8 grid gap-4 md:grid-cols-3">
       <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-5"><h3 class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{x.address}</h3><p class="mt-3 font-bold">{name}</p><p class="mt-2 leading-7">{address}, Cebu City</p></article>
-      <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-5"><h3 class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{x.transport}</h3><p class="mt-3 leading-7">{x.arrival}</p></article>
+      <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-5"><h3 class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{x.transport}</h3><p class="mt-3 leading-7">{walkNote?.approach ?? x.arrival}</p></article>
       <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-5"><h3 class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{x.reviews}</h3><p class="mt-3 leading-7">{x.reviewText}</p><a class="mt-4 inline-block font-bold underline" href={mapUrl} target="_blank" rel="noopener noreferrer">{x.action} ↗</a></article>
     </div>
+    {facts && (
+      <div class:list={["mt-4 grid gap-4", !existingDetails && "md:grid-cols-2"]}>
+        <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-5">
+          <h3 class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{labels.tips}</h3>
+          <p class="mt-3 max-w-prose leading-7">{facts.tips[lang]}</p>
+        </article>
+        {!existingDetails && (
+          <article class="border-2 border-[var(--ink)] bg-[var(--paper)] p-5">
+            <h3 class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{labels.stay}</h3>
+            <p class="mt-3 max-w-prose leading-7">{facts.nearbyStay[lang]}</p>
+          </article>
+        )}
+      </div>
+    )}
+    {walkNote && (
+      <article class="mt-4 border-2 border-[var(--ink)] bg-[var(--paper)] p-5">
+        <h3 class="text-xs font-black uppercase tracking-[.15em] text-[var(--tomato)]">{x.observation}</h3>
+        <p class="mt-3 max-w-prose leading-7">{walkNote.observation}</p>
+      </article>
+    )}
   </div>
 </section>

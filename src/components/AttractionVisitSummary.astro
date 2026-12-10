@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../data/content';
+import { visitorLabels, type VisitorFacts } from '../data/visitor-facts';
+
+interface Props {
+  lang: Lang;
+  facts: VisitorFacts;
+  mapUrl: string;
+}
+
+const { lang, facts, mapUrl } = Astro.props;
+const labels = visitorLabels[lang];
+const hours = facts.hours?.[lang];
+---
+<div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm leading-6">
+  {hours && <p><strong>{labels.hours}</strong> · {hours}</p>}
+  <a href={mapUrl} target="_blank" rel="noopener noreferrer" class="font-bold underline">{labels.reviews} ↗</a>
+</div>

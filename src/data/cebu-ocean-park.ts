@@ -71,7 +71,7 @@ export const oceanPark = {
       ],
       [
         "Maaari bang bumisita ang gumagamit ng wheelchair?",
-        "Sinasabi ng namamahala na wheelchair friendly ang parke maliban sa lorikeet bridge; kontakin ito tungkol sa partikular na pangangailangan."
+        "Maaabot ng wheelchair ang mga pasyalan maliban sa tulay sa kulungan ng mga lorikeet; kontakin ito tungkol sa partikular na pangangailangan."
       ],
       [
         "Maaari bang lumabas at bumalik gamit ang tiket?",
@@ -111,7 +111,7 @@ export const oceanPark = {
       ],
       [
         "Makabisita ba ang naggamit og wheelchair?",
-        "Gihulagway sa nagdumala nga wheelchair friendly ang parke gawas sa lorikeet bridge; kontaka kini bahin sa partikular nga panginahanglan."
+        "Maagian sa wheelchair ang mga pasyalan gawas sa taytayan sa dapit sa mga lorikeet; kontaka kini bahin sa partikular nga panginahanglan."
       ],
       [
         "Mahimo bang mogawas ug mobalik gamit ang tiket?",
