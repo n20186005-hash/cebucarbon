@@ -174,7 +174,7 @@ export const fil: Content = {
         body: 'Karaniwang gumagana ang mobile data sa downtown, pero bumabagal kapag sobrang siksik o nasa ilalim ng metal na bubong. May libreng wifi sa mga mall at ilang food hub; huwag itakda ang mahalagang meeting sa loob ng merkado, at i-download nang maaga ang iyong mapa at transportasyon.',
       },
     ],
-    policyNote: 'Patakaran ng editoryal: ang website na ito ay isang independent, non-profit na gabay para sa edukasyon. Tanging mga uri ng serbisyo ang aming binabanggit (public restroom, food court, supermarket, pharmacy) at hindi kami nagrerekomenda, nagra-rank o tumatanggap ng bayad mula sa partikular na negosyo o brand.',
+    policyNote: 'Patakaran ng editoryal: ang website na ito ay isang independent na gabay para sa edukasyon. Tanging mga uri ng serbisyo ang aming binabanggit (public restroom, food court, supermarket, pharmacy) at hindi kami nagrerekomenda, nagra-rank o tumatanggap ng bayad mula sa partikular na negosyo o brand.',
   },
 
   transport: {

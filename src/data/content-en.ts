@@ -168,7 +168,7 @@ export const en = {
         body: 'Mobile data generally works downtown, but slows in dense crowds or under metal roofs. Free wifi is available in malls and some food hubs; do not schedule an important call at the market itself, and download your map and transport info beforehand.',
       },
     ],
-    policyNote: 'Editorial policy: this is an independent, non-profit visitor guide. We mention only types of service (public restroom, food court, supermarket, pharmacy) and do not recommend, rank or receive payment from any specific business or brand.',
+    policyNote: 'Editorial policy: this is an independent visitor guide. We mention only types of service (public restroom, food court, supermarket, pharmacy) and do not recommend, rank or receive payment from any specific business or brand.',
   },
 
   transport: {

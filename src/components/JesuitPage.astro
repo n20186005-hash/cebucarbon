@@ -1,4 +1,5 @@
 ---
+import AdSenseVerification from "./AdSenseVerification.astro";
 import '../styles/global.css';
 import AttractionHeader from './AttractionHeader.astro';
 import AttractionFooter from './AttractionFooter.astro';
@@ -13,7 +14,9 @@ const image = '/images/jesuit-house-original.jpg';
 const schema = {'@context':'https://schema.org','@type':'Museum',name:c.title,description:c.desc,url:origin+path,address:{'@type':'PostalAddress',streetAddress:'26 Zulueta Street',addressLocality:'Cebu City',addressCountry:'PH'}};
 const faq = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:c.faqs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
 ---
-<!doctype html><html lang={lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{c.title} | Carbon Market Cebu</title><meta name="description" content={c.desc}/><link rel="canonical" href={origin+path}/>{(['ceb','fil','en'] as const).map(l=><link rel="alternate" hreflang={l} href={origin+(l==='ceb'?'/':`/${l}/`)+'jesuit-house-museum/'}/>)}<link rel="alternate" hreflang="x-default" href={origin+'/en/jesuit-house-museum/'}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/><script type="application/ld+json" set:html={JSON.stringify(faq)}/></head><body id="top">
+<!doctype html><html lang={lang}><head>
+    <AdSenseVerification />
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{c.title} | Carbon Market Cebu</title><meta name="description" content={c.desc}/><link rel="canonical" href={origin+path}/>{(['ceb','fil','en'] as const).map(l=><link rel="alternate" hreflang={l} href={origin+(l==='ceb'?'/':`/${l}/`)+'jesuit-house-museum/'}/>)}<link rel="alternate" hreflang="x-default" href={origin+'/en/jesuit-house-museum/'}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/><script type="application/ld+json" set:html={JSON.stringify(faq)}/></head><body id="top">
 <AttractionHeader lang={lang} slug="jesuit-house-museum" />
 <main id="main"><section class="market-grid border-b-2 border-[var(--ink)]"><div class="shell grid gap-8 py-12 lg:grid-cols-2"><div><p class="kicker">Cebu City · Philippines</p><h1 class="display mt-6 text-5xl">{c.title}</h1><p class="mt-6 text-xl leading-8">{c.intro}</p><p class="mt-6"><a class="font-bold underline" href="https://www.google.com/maps/search/?api=1&query=1730+Jesuit+House+Museum+26+Zulueta+Cebu+City">{c.map} ↗</a></p></div><figure><img src={image} alt={c.title} width="4032" height="3024"/><figcaption class="mt-2 text-sm"><a href="https://commons.wikimedia.org/wiki/User:Filipinayzd">{c.photo}</a> · <a href="https://commons.wikimedia.org/wiki/File:1730_Jesuit_House_Museum.jpg">Wikimedia Commons</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure></div></section>
 <AttractionPractical lang={lang} name={c.title} address='26 Zulueta Street' mapUrl='https://www.google.com/maps/search/?api=1&query=1730+Jesuit+House+Museum+26+Zulueta+Cebu+City' />

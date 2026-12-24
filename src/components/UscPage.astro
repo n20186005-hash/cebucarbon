@@ -1,4 +1,5 @@
 ---
+import AdSenseVerification from "./AdSenseVerification.astro";
 import '../styles/global.css';
 import AttractionHeader from './AttractionHeader.astro';
 import AttractionFooter from './AttractionFooter.astro';
@@ -20,7 +21,9 @@ const questions = [...c.faqs, ...visitFacts.questions[lang]];
 const faq = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:questions.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
 const destinationMap = 'https://www.google.com/maps/search/?api=1&query=University+of+San+Carlos+Museum+Downtown+Campus+Cebu';
 ---
-<!doctype html><html lang={lang}><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{c.title} | Carbon Market Cebu</title><meta name="description" content={c.desc}/><link rel="canonical" href={origin+path}/>{(['ceb','fil','en'] as const).map(l=><link rel="alternate" hreflang={l} href={origin+(l==='ceb'?'/':`/${l}/`)+'university-san-carlos-museum/'}/>)}<link rel="alternate" hreflang="x-default" href={origin+'/en/university-san-carlos-museum/'}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/><script type="application/ld+json" set:html={JSON.stringify(faq)}/></head><body id="top">
+<!doctype html><html lang={lang}><head>
+    <AdSenseVerification />
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>{c.title} | Carbon Market Cebu</title><meta name="description" content={c.desc}/><link rel="canonical" href={origin+path}/>{(['ceb','fil','en'] as const).map(l=><link rel="alternate" hreflang={l} href={origin+(l==='ceb'?'/':`/${l}/`)+'university-san-carlos-museum/'}/>)}<link rel="alternate" hreflang="x-default" href={origin+'/en/university-san-carlos-museum/'}/><script type="application/ld+json" set:html={JSON.stringify(schema)}/><script type="application/ld+json" set:html={JSON.stringify(faq)}/></head><body id="top">
 <AttractionHeader lang={lang} slug="university-san-carlos-museum" mapUrl={destinationMap} />
 <main id="main"><section class="market-grid border-b-2 border-[var(--ink)]"><div class="shell grid gap-8 py-12 lg:grid-cols-2"><div><p class="kicker">{visitorLabels[lang].city}</p><h1 class="display mt-6 text-5xl">{c.title}</h1><p class="mt-6 text-xl leading-8">{c.intro}</p><AttractionVisitSummary lang={lang} facts={visitFacts} mapUrl={destinationMap} /><p class="mt-6"><a class="font-bold underline" href={destinationMap}>{c.map} ↗</a></p></div><figure><img src={image} alt={lang === 'ceb' ? 'Handumanan Gallery sa USC Museum' : lang === 'fil' ? 'Handumanan Gallery sa USC Museum' : 'Handumanan Gallery at USC Museum'} width="1448" height="1086"/><figcaption class="mt-2 text-sm"><a href="https://commons.wikimedia.org/wiki/User:P1234589">{c.photo}</a> · <a href="https://commons.wikimedia.org/wiki/File:Handumanan_Gallery_USC_Museum_Downtown_Campus.png">Wikimedia Commons</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure></div></section>
 <CentralVisitDetails lang={lang} place="usc" />

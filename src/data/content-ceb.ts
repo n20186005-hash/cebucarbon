@@ -172,7 +172,7 @@ export const ceb = {
         body: 'Ang mobile data kasagarang mogana sa downtown, apan mohinay kon huot kaayo o naa sa ilalom sa metal nga atop. Ang libre nga wifi anaa sa mga mall ug pipila ka food hub; ayaw ibutang ang importanteng meeting sa merkado mismo, ug i-download daan ang imong mapa ug transportasyon.',
       },
     ],
-    policyNote: 'Patakaran sa editoryal: kining website usa ka independent, non-profit nga giya sa edukasyon. Gihisgutan lang namo ang mga klase sa serbisyo (public restroom, food court, supermarket, pharmacy) ug wala mi nagrekomenda, nag-rank o nakadawat og bayad gikan sa piho nga negosyo o brand.',
+    policyNote: 'Patakaran sa editoryal: kining website usa ka independent nga giya sa edukasyon. Gihisgutan lang namo ang mga klase sa serbisyo (public restroom, food court, supermarket, pharmacy) ug wala mi nagrekomenda, nag-rank o nakadawat og bayad gikan sa piho nga negosyo o brand.',
   },
 
   transport: {

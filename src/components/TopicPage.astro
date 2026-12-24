@@ -1,4 +1,5 @@
 ---
+import AdSenseVerification from "./AdSenseVerification.astro";
 import '../styles/global.css';
 import { mapsSnapshot } from '../data/maps';
 import { relatedTopics, type Topic } from '../data/topics';
@@ -51,6 +52,8 @@ const webPageSchema = {
 <!doctype html>
 <html lang="en">
   <head>
+    <AdSenseVerification />
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{topic.metaTitle}</title>
