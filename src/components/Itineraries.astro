@@ -1,12 +1,20 @@
 ---
 import { getContent, type Lang } from '../data/content';
 
+import { itinerarySlug } from '../data/cebu-travel-map';
+
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
 const t = getContent(lang).routes;
+const prefix = lang === 'ceb' ? '/' : `/${lang}/`;
+const mapLink = {
+  ceb: 'Mapa sa lima ka ruta sa Sugbo',
+  fil: 'Mapa ng limang ruta sa Cebu',
+  en: 'Map of five Cebu itineraries',
+} as const;
 const labels =
   lang === 'fil'
     ? { stops: 'Mga hintuan', tips: 'Mga paalala', half: 'Kalahating araw', full: 'Buong araw' }
@@ -25,6 +33,10 @@ const labels =
       </div>
       <p class="text-sm leading-6 text-[var(--muted)]">{t.intro}</p>
     </div>
+
+    <a href={`${prefix}${itinerarySlug}/`} class="mt-5 inline-flex min-h-12 max-w-full items-center border-2 border-[var(--ink)] bg-[var(--market-orange)] px-4 py-3 text-sm font-black underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+      {mapLink[lang]}
+    </a>
 
     <p class="mt-10 text-xs font-black uppercase tracking-[.16em] text-[var(--tomato)]">{t.audienceTitle}</p>
     <div class="mt-4 grid gap-5 lg:grid-cols-3">

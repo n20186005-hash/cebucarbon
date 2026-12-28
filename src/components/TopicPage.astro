@@ -17,6 +17,7 @@ const nationalTourismUrl = 'https://www.tourism.gov.ph/';
 const ratingSyncedAt = mapsSnapshot.checkedOn;
 
 const related = relatedTopics(topic.slug);
+const hasCebuMap = ['carbon-half-day-itinerary', 'downtown-cebu-walking-route'].includes(topic.slug);
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -144,6 +145,12 @@ const webPageSchema = {
           </div>
         </div>
       </section>
+
+      {hasCebuMap && (
+        <div class="shell pt-6">
+          <a class="font-black underline underline-offset-4" href="/en/cebu-travel-map/">Map of five Cebu itineraries</a>
+        </div>
+      )}
 
       {topic.glance && topic.glance.length > 0 && (
         <section class="section-pad border-b-2 border-[var(--ink)] bg-[var(--paper-deep)]">
